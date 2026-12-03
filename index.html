@@ -20,7 +20,7 @@ h2{margin:26px 0 8px;font-size:16px}
 
 .grid{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
 .av{border-radius:50%;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:500;background:#9aa0a6}
-.av img{width:100%;height:100%;display:block;background:#fff}
+.av img{width:100%;height:100%;display:block;background:#fff}.av img.ext{position:absolute;inset:0;border-radius:50%}
 .chk{width:15px;height:15px;border-radius:50%;background:#1a73e8;color:#fff;font-size:10px;align-items:center;justify-content:center;flex:none}
 .note{font-size:12px;color:#5f6368;margin:0 0 8px;min-height:14px}
 .cap{font-size:11px;color:#5f6368;text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}
@@ -73,6 +73,41 @@ h2{margin:26px 0 8px;font-size:16px}
 .x .xo .nm{font-weight:700;display:flex;gap:5px;align-items:center}.x .xo small{color:#666;font-weight:400}.x .chk{background:var(--ac)}
 details.sp{background:#fff;border:1px solid #dde0e4;border-radius:10px;padding:10px 16px;margin:14px 0;font-size:13px}details.sp summary{cursor:pointer;font-weight:600}
 details.sp p{margin:8px 0 0;line-height:1.6}
+/* mockup classes used by dark mode */
+.g .gm.me{background:#f2f6fc}.g .gmo{border-top:1px solid #e0e0e0;padding:14px 16px}.g .gmo-t{font-size:19px;margin-bottom:12px}
+.g .gmo-n{font-weight:700;font-size:14px;display:flex;gap:5px;align-items:center;color:#202124}.g .gmo-s{font-size:12px;color:#5f6368}.g .gmo>div:last-child,.g .gmo .oh{display:flex;gap:12px;align-items:center}
+.y .yr.me{background:#f5f0ff}.a .mop{font-size:13px;color:#3a3a3c}
+/* ---------- dark mode ---------- */
+body.dark{background:#121316;color:#e8eaed;color-scheme:dark}
+body.dark header{background:#1b1c1f;border-color:#2e3033}
+body.dark input[type=text]{background:#26282b;color:#e8eaed;border-color:#3c4043}
+body.dark #theme,body.dark header .btn[type=button]{background:#26282b !important;color:#e8eaed !important;border-color:#3c4043 !important}
+body.dark #drop{background:#1b1c1f;border-color:#5f6368;color:#9aa0a6}body.dark #drop b{color:#e8eaed}body.dark #drop.over{background:#1e2a3d;border-color:#8ab4f8}
+body.dark #err{background:#3b1f1e !important;color:#f28b82 !important}
+body.dark .tab{background:#1b1c1f;border-color:#2e3033;color:#e8eaed}body.dark .tab.on{background:#1e2a3d;border-color:#8ab4f8}body.dark .tab img{border-color:#3c4043}
+body.dark .checks,body.dark details.sp{background:#1b1c1f;border-color:#2e3033;color:#e8eaed}
+body.dark .note,body.dark .cap,body.dark details.sp span{color:#9aa0a6 !important}
+body.dark h2{color:#e8eaed}
+body.dark .ok:before{color:#81c995}body.dark .bad:before{color:#f28b82}body.dark .warn:before{color:#fdd663}
+body.dark .phone{border-color:#000;background:#202124;color:#e8eaed}
+body.dark .win{background:#202124;border-color:#3c4043;color:#e8eaed}body.dark .tb{background:#2d2f31}body.dark .tb i{background:#5f6368}
+body.dark .av[data-me="1"]{border-color:#3c4043 !important}
+/* Gmail dark */
+body.dark .g{background:#131314;color:#e3e3e3}body.dark .g .srch{background:#2d2f31;color:#c4c7c5}
+body.dark .g .gm .n,body.dark .g .gm .n span:last-child,body.dark .g .gm .sj{color:#e3e3e3}body.dark .g .gm .pv{color:#9aa0a6}
+body.dark .g .gm.me,body.dark .g .gr.me{background:#1e2f45}body.dark .g .gr{border-color:#2e3033;color:#e3e3e3}body.dark .g .gr span[style]{color:#9aa0a6 !important}
+body.dark .g .ot,body.dark .g .gmo{border-color:#2e3033}body.dark .g .ot h3,body.dark .g .gmo-t,body.dark .g .gmo-n{color:#e3e3e3}body.dark .g .oh small,body.dark .g .gmo-s{color:#9aa0a6}
+body.dark .g .box{border-color:#9aa0a6}body.dark .g .star{color:#5f6368}
+/* Apple dark */
+body.dark .a{background:#000;color:#fff}body.dark .a .ttl{color:#fff}body.dark .a .ar .t{border-color:#38383a}
+body.dark .a .ml{background:#1c1c1e;border-color:#38383a}body.dark .a .mr .pv{color:#8e8e93}body.dark .a .mop{color:#d1d1d6}body.dark .a .mo small{color:#8e8e93}
+/* Yahoo dark */
+body.dark .y{background:#101518;color:#e1e5e8}body.dark .y .yr{border-color:#2a2f33}body.dark .y .yr .n,body.dark .y .yr .sj{color:#e1e5e8}
+body.dark .y .yr .pv,body.dark .y .yr .n span:last-child,body.dark .y .yd span[style],body.dark .y .yo small{color:#9aa4ab !important}
+body.dark .y .yr.me{background:#241a3a}body.dark .y .yd{border-color:#2a2f33;color:#e1e5e8}body.dark .y .yd.me{background:#241a3a}body.dark .y .yo{border-color:#2a2f33}body.dark .y .yo h3{color:#e1e5e8}
+/* generic providers dark */
+body.dark .x{background:#1b1c1f;color:#e8eaed}body.dark .x .xr{border-color:#2e3033}body.dark .x .xr.me{background:#26303d}
+body.dark .x .xr .pv,body.dark .x .xr .n span:last-child,body.dark .x .xo small{color:#9aa0a6}body.dark .x .xn{background:#222426;border-color:#2e3033;color:#b8bcc2}body.dark .x .xo{border-color:#2e3033}
 #view{display:none}
 </style></head><body>
 <header>
@@ -82,6 +117,7 @@ details.sp p{margin:8px 0 0;line-height:1.6}
  <button class="btn" type="button" style="background:#fff;color:#1a73e8;border:1px solid #1a73e8" onclick="document.getElementById('file').click()">Upload SVG</button>
  <input id="file" type="file" accept=".svg,image/svg+xml" multiple hidden>
  <input type="text" id="name" placeholder="Brand name (optional)">
+ <button class="btn" id="theme" type="button" style="background:#fff;color:#444;border:1px solid #cfd3d8;margin-left:auto">Dark mode</button>
  <div class="ctl">Certificate:
   <label><input type="radio" name="cert" value="vmc" checked> VMC</label>
   <label><input type="radio" name="cert" value="cmc"> CMC</label>
@@ -100,8 +136,27 @@ const chk={vmc:{'gmail/mobile':1,'gmail/desktop':1,'apple/desktop':1,'yahoo/desk
 const NOTES={fastmail:'Listed by the BIMI Group as supporting BIMI. Reported to need enforced DMARC but no certificate (unconfirmed).',zoho:'Listed by the BIMI Group as supporting BIMI. Certificate requirements not confirmed; this tool assumes a VMC is needed.',comcast:'Listed by the BIMI Group as supporting BIMI. Certificate requirements not confirmed; this tool assumes a VMC is needed.',onet:'Listed by the BIMI Group as supporting BIMI. Certificate requirements not confirmed; this tool assumes a VMC is needed.',laposte:'Listed by the BIMI Group as supporting BIMI. One source says VMC only.',outlook:'Microsoft is listed by the BIMI Group as not supporting BIMI, so a letter avatar always appears.',gmail:'Gmail shows the logo with a VMC or CMC (checkmark only with a VMC). Without a certificate it shows a letter avatar.',apple:'Apple Mail needs a VMC. Sources disagree on CMC, so this tool treats it as not shown. Checkmark on macOS only.',yahoo:'Yahoo has been reported to show the logo with enforced DMARC and good reputation, even without a certificate. Checkmark only with a VMC on desktop.'};
 const CLIENTS=[['gmail','Gmail'],['apple','Apple Mail'],['yahoo','Yahoo Mail']];
 const OTHERP=[['fastmail','Fastmail','#0067b9','#e6f1fb'],['zoho','Zoho Mail','#d6322e','#fdeceb'],['comcast','Comcast / Xfinity','#2b2b2b','#efe9f8'],['onet','Onet Poczta','#0072bc','#e6f2fa'],['laposte','La Poste (laposte.net)','#ffd800','#fff8cc','#1a1a1a'],['outlook','Microsoft Outlook','#0f6cbd','#e5f0fa']];
-const OTH=[['Google Calendar','Invitation: Weekly sync','#4285f4'],['Amazon','Your order has shipped','#f29900'],['LinkedIn','You appeared in 12 searches','#0a66c2']];
+const OTH=[['Google Calendar','Invitation: Weekly sync','#4285f4','google.com'],['Amazon','Your order has shipped','#f29900','amazon.com'],['LinkedIn','You appeared in 12 searches','#0a66c2','linkedin.com'],['Valimail','Congratulations for reaching DMARC Enforcement!','#2d3e50','valimail.com']];
 
+async function loadSenderLogos(){
+ const doms=[...new Set(OTH.map(o=>o[3]).filter(Boolean))];let cache={};
+ try{const c=JSON.parse(localStorage.getItem('bimi-sender-logos')||'null');if(c&&Date.now()-c.ts<864e5)cache=c.data||{}}catch(e){}
+ let fresh=false;
+ await Promise.all(doms.map(async d=>{
+  if(cache[d]){SLOGO[d]=toUri(cache[d]);return}
+  try{const r=await fetch('/.netlify/functions/bimi?nocert=1&domain='+d);
+   if(!(r.headers.get('content-type')||'').includes('json'))return;
+   const j=await r.json();if(j.svg){cache[d]=j.svg;SLOGO[d]=toUri(j.svg);fresh=true}}catch(e){}
+ }));
+ if(fresh){try{localStorage.setItem('bimi-sender-logos',JSON.stringify({ts:Date.now(),data:cache}))}catch(e){}}
+ if(Object.keys(SLOGO).length&&cur>=0){const it=items[cur];$('mock').innerHTML=mockups(it.name,it.email||'noreply@example.com');applyCert()}
+}
+function initTheme(){
+ let saved=null;try{saved=localStorage.getItem('bimi-theme')}catch(e){}
+ const dark=saved?saved==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+ setTheme(dark,false);
+}
+function setTheme(d,save){document.body.classList.toggle('dark',d);$('theme').textContent=d?'Light mode':'Dark mode';if(save){try{localStorage.setItem('bimi-theme',d?'dark':'light')}catch(e){}}}
 const GENERIC=/(^|[-_ .])(bimi|svg|tiny|ps|untitled|layer|artboard|logo|image)([-_ .\d]|$)/i;
 const pickName=(title,fallback)=>(title&&!GENERIC.test(title.trim())?title.trim():fallback);
 function toUri(svg){return 'data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(svg)))}
@@ -141,60 +196,61 @@ async function validate(svg,uri){
 
 
 const AV=(c,s)=>`<span class="av" data-c="${c}" data-me="1" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px"></span>`;
-const OA=(n,s,col)=>`<span class="av" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px;background:${col}">${esc(n[0])}</span>`;
+const SLOGO={};
+const OA=(n,s,col,dom)=>`<span class="av" style="position:relative;width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px;background:${col}">${esc(n[0])}${dom&&SLOGO[dom]?`<img class="ext" alt="" src="${SLOGO[dom]}">`:''}</span>`;
 const CK=k=>`<span class="chk" data-k="${k}" style="display:none">&#10003;</span>`;
 const SUBJ='Your statement is ready',SNIP='Hi there, your latest statement is now available to view securely online. Sign in to review your account activity.';
 const statusBar=`<div class="sb"><span>9:41</span><span>&#9679;&#9679;&#9679; 100%</span></div>`;
 function gmailMobile(n,e){
- const r=(o,i)=>`<div class="gm">${OA(o[0],40,o[2])}<div class="t"><div class="n"><span class="ell">${esc(o[0])}</span><span>${i+2}h</span></div><div class="sj ell">${esc(o[1])}</div><div class="pv ell">Details inside</div></div></div>`;
+ const r=(o,i)=>`<div class="gm">${OA(o[0],40,o[2],o[3])}<div class="t"><div class="n"><span class="ell">${esc(o[0])}</span><span>${i+2}h</span></div><div class="sj ell">${esc(o[1])}</div><div class="pv ell">Details inside</div></div></div>`;
  return `<div class="phone g">${statusBar}<div class="srch">Search in mail</div>${r(OTH[0],0)}
- <div class="gm" style="background:#f2f6fc">${AV('gmail',40)}<div class="t"><div class="n"><span class="ell">${esc(n)}</span><span>9:41 AM</span></div><div class="sj ell">${SUBJ}</div><div class="pv ell">${SNIP}</div></div></div>
- ${r(OTH[1],1)}${r(OTH[2],2)}
- <div style="border-top:1px solid #e0e0e0;padding:14px 16px"><div style="font-size:19px;margin-bottom:12px">${SUBJ}</div><div class="oh" style="display:flex;gap:12px;align-items:center">${AV('gmail',40)}<div><div style="font-weight:700;font-size:14px;display:flex;gap:5px;align-items:center">${esc(n)}${CK('gmail/mobile')}</div><div style="font-size:12px;color:#5f6368">to me</div></div></div></div></div>`;
+ <div class="gm me">${AV('gmail',40)}<div class="t"><div class="n"><span class="ell">${esc(n)}</span><span>9:41 AM</span></div><div class="sj ell">${SUBJ}</div><div class="pv ell">${SNIP}</div></div></div>
+ ${r(OTH[1],1)}${r(OTH[2],2)}${r(OTH[3],3)}
+ <div class="gmo"><div class="gmo-t">${SUBJ}</div><div class="oh" style="display:flex;gap:12px;align-items:center">${AV('gmail',40)}<div><div class="gmo-n">${esc(n)}${CK('gmail/mobile')}</div><div class="gmo-s">to me</div></div></div></div></div>`;
 }
 function gmailDesktop(n,e){
- const r=(o,i)=>`<div class="gr"><span class="box"></span><span class="star">&#9734;</span>${OA(o[0],28,o[2])}<b class="ell">${esc(o[0])}</b><span class="ell"><b>${esc(o[1])}</b> <span style="color:#5f6368">- Details inside</span></span><span style="text-align:right;font-size:12px"><b>${i+2}h</b></span></div>`;
+ const r=(o,i)=>`<div class="gr"><span class="box"></span><span class="star">&#9734;</span>${OA(o[0],28,o[2],o[3])}<b class="ell">${esc(o[0])}</b><span class="ell"><b>${esc(o[1])}</b> <span style="color:#5f6368">- Details inside</span></span><span style="text-align:right;font-size:12px"><b>${i+2}h</b></span></div>`;
  return `<div class="win g"><div class="tb"><i></i><i></i><i></i></div>${r(OTH[0],0)}
  <div class="gr me"><span class="box"></span><span class="star">&#9734;</span>${AV('gmail',28)}<b class="ell">${esc(n)}</b><span class="ell"><b>${SUBJ}</b> <span style="color:#5f6368">- ${SNIP}</span></span><span style="text-align:right;font-size:12px"><b>9:41 AM</b></span></div>
- ${r(OTH[1],1)}${r(OTH[2],2)}
+ ${r(OTH[1],1)}${r(OTH[2],2)}${r(OTH[3],3)}
  <div class="ot"><h3>${SUBJ}</h3><div class="oh">${AV('gmail',40)}<div><div class="nm">${esc(n)} ${CK('gmail/desktop')} <small>&lt;${esc(e)}&gt;</small></div><small>to me</small></div></div></div></div>`;
 }
 function appleMobile(n,e){
- const r=(o,i)=>`<div class="ar"><span class="dot o"></span>${OA(o[0],40,o[2])}<div class="t"><div class="n"><span class="ell">${esc(o[0])}</span><span>${i+2}h &rsaquo;</span></div><div class="sj ell">${esc(o[1])}</div><div class="pv">Details inside this message.</div></div></div>`;
+ const r=(o,i)=>`<div class="ar"><span class="dot o"></span>${OA(o[0],40,o[2],o[3])}<div class="t"><div class="n"><span class="ell">${esc(o[0])}</span><span>${i+2}h &rsaquo;</span></div><div class="sj ell">${esc(o[1])}</div><div class="pv">Details inside this message.</div></div></div>`;
  return `<div class="phone a">${statusBar}<div class="ttl">Inbox</div>${r(OTH[0],0)}
  <div class="ar"><span class="dot"></span>${AV('apple',40)}<div class="t"><div class="n"><span class="ell">${esc(n)}</span><span>9:41 AM &rsaquo;</span></div><div class="sj ell">${SUBJ}</div><div class="pv">${SNIP}</div></div></div>
- ${r(OTH[1],1)}${r(OTH[2],2)}</div>`;
+ ${r(OTH[1],1)}${r(OTH[2],2)}${r(OTH[3],3)}</div>`;
 }
 function appleDesktop(n,e){
- const r=(o,i)=>`<div class="mr">${OA(o[0],32,o[2])}<div class="t"><div class="n"><span class="ell">${esc(o[0])}</span><span class="tm">${i+2}h</span></div><div class="sj ell">${esc(o[1])}</div><div class="pv ell">Details inside</div></div></div>`;
+ const r=(o,i)=>`<div class="mr">${OA(o[0],32,o[2],o[3])}<div class="t"><div class="n"><span class="ell">${esc(o[0])}</span><span class="tm">${i+2}h</span></div><div class="sj ell">${esc(o[1])}</div><div class="pv ell">Details inside</div></div></div>`;
  return `<div class="win a"><div class="tb"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><div class="mac"><div class="ml">${r(OTH[0],0)}
- <div class="mr me">${AV('apple',32)}<div class="t"><div class="n"><span class="ell">${esc(n)}</span><span class="tm">9:41 AM</span></div><div class="sj ell">${SUBJ}</div><div class="pv ell">${SNIP}</div></div></div>${r(OTH[1],1)}${r(OTH[2],2)}</div>
- <div class="mo"><div class="oh">${AV('apple',40)}<div><div class="nm">${esc(n)} ${CK('apple/desktop')}</div><small>${esc(e)}</small><br><small>To: me</small></div></div><h3>${SUBJ}</h3><p style="font-size:13px;color:#3a3a3c">${SNIP}</p></div></div></div>`;
+ <div class="mr me">${AV('apple',32)}<div class="t"><div class="n"><span class="ell">${esc(n)}</span><span class="tm">9:41 AM</span></div><div class="sj ell">${SUBJ}</div><div class="pv ell">${SNIP}</div></div></div>${r(OTH[1],1)}${r(OTH[2],2)}${r(OTH[3],3)}</div>
+ <div class="mo"><div class="oh">${AV('apple',40)}<div><div class="nm">${esc(n)} ${CK('apple/desktop')}</div><small>${esc(e)}</small><br><small>To: me</small></div></div><h3>${SUBJ}</h3><p class="mop">${SNIP}</p></div></div></div>`;
 }
 function yahooMobile(n,e){
- const r=(o,i)=>`<div class="yr">${OA(o[0],40,o[2])}<div class="t"><div class="n"><span class="ell">${esc(o[0])}</span><span>${i+2}h</span></div><div class="sj ell">${esc(o[1])}</div><div class="pv ell">Details inside</div></div></div>`;
+ const r=(o,i)=>`<div class="yr">${OA(o[0],40,o[2],o[3])}<div class="t"><div class="n"><span class="ell">${esc(o[0])}</span><span>${i+2}h</span></div><div class="sj ell">${esc(o[1])}</div><div class="pv ell">Details inside</div></div></div>`;
  return `<div class="phone y">${statusBar}<div class="yh"><span>Inbox</span><span>&#9998;</span></div>${r(OTH[0],0)}
- <div class="yr" style="background:#f5f0ff">${AV('yahoo',40)}<div class="t"><div class="n"><span class="ell">${esc(n)}</span><span>9:41 AM</span></div><div class="sj ell">${SUBJ}</div><div class="pv ell">${SNIP}</div></div></div>${r(OTH[1],1)}${r(OTH[2],2)}</div>`;
+ <div class="yr me">${AV('yahoo',40)}<div class="t"><div class="n"><span class="ell">${esc(n)}</span><span>9:41 AM</span></div><div class="sj ell">${SUBJ}</div><div class="pv ell">${SNIP}</div></div></div>${r(OTH[1],1)}${r(OTH[2],2)}${r(OTH[3],3)}</div>`;
 }
 function yahooDesktop(n,e){
- const r=(o,i)=>`<div class="yd"><span class="box" style="width:14px;height:14px;border:2px solid #9aa0a6;border-radius:2px;display:block"></span>${OA(o[0],36,o[2])}<b class="ell">${esc(o[0])}</b><span class="ell"><b>${esc(o[1])}</b> <span style="color:#5b636a">- Details inside</span></span><span style="text-align:right;font-size:12px;color:#5b636a">${i+2}h</span></div>`;
+ const r=(o,i)=>`<div class="yd"><span class="box" style="width:14px;height:14px;border:2px solid #9aa0a6;border-radius:2px;display:block"></span>${OA(o[0],36,o[2],o[3])}<b class="ell">${esc(o[0])}</b><span class="ell"><b>${esc(o[1])}</b> <span style="color:#5b636a">- Details inside</span></span><span style="text-align:right;font-size:12px;color:#5b636a">${i+2}h</span></div>`;
  return `<div class="win y"><div class="yh"><span>Yahoo Mail</span><span>Inbox</span></div>${r(OTH[0],0)}
- <div class="yd me"><span style="width:14px;height:14px;border:2px solid #9aa0a6;border-radius:2px;display:block"></span>${AV('yahoo',36)}<b class="ell">${esc(n)}</b><span class="ell"><b>${SUBJ}</b> <span style="color:#5b636a">- ${SNIP}</span></span><span style="text-align:right;font-size:12px;color:#5b636a">9:41 AM</span></div>${r(OTH[1],1)}${r(OTH[2],2)}
+ <div class="yd me"><span style="width:14px;height:14px;border:2px solid #9aa0a6;border-radius:2px;display:block"></span>${AV('yahoo',36)}<b class="ell">${esc(n)}</b><span class="ell"><b>${SUBJ}</b> <span style="color:#5b636a">- ${SNIP}</span></span><span style="text-align:right;font-size:12px;color:#5b636a">9:41 AM</span></div>${r(OTH[1],1)}${r(OTH[2],2)}${r(OTH[3],3)}
  <div class="yo"><h3>${SUBJ}</h3><div class="oh">${AV('yahoo',40)}<div><div class="nm">${esc(n)} ${CK('yahoo/desktop')} <small>&lt;${esc(e)}&gt;</small></div><small>To: me</small></div></div></div></div>`;
 }
 
 const SP='<span style="--ac:'
 function xStyle(p){return `--ac:${p[2]};--bg:${p[3]};--fg:${p[4]||'#fff'}`}
 function xDesktop(p,n,e){
- const k=p[0],r=(o,i)=>`<div class="xr">${OA(o[0],36,o[2])}<div class="t"><div class="n"><span class="ell">${esc(o[0])}</span><span>${i+2}h</span></div><div class="sj ell">${esc(o[1])}</div></div></div>`;
+ const k=p[0],r=(o,i)=>`<div class="xr">${OA(o[0],36,o[2],o[3])}<div class="t"><div class="n"><span class="ell">${esc(o[0])}</span><span>${i+2}h</span></div><div class="sj ell">${esc(o[1])}</div></div></div>`;
  return `<div class="win x" style="${xStyle(p)}"><div class="xh"><span>${esc(p[1])}</span><span>Inbox</span></div><div class="xd"><div class="xn">Inbox<br>Starred<br>Sent<br>Drafts<br>Trash</div><div>${r(OTH[0],0)}
- <div class="xr me">${AV(k,36)}<div class="t"><div class="n"><span class="ell">${esc(n)}</span><span>9:41 AM</span></div><div class="sj ell">${SUBJ}</div><div class="pv ell">${SNIP}</div></div></div>${r(OTH[1],1)}${r(OTH[2],2)}</div></div>
+ <div class="xr me">${AV(k,36)}<div class="t"><div class="n"><span class="ell">${esc(n)}</span><span>9:41 AM</span></div><div class="sj ell">${SUBJ}</div><div class="pv ell">${SNIP}</div></div></div>${r(OTH[1],1)}${r(OTH[2],2)}${r(OTH[3],3)}</div></div>
  <div class="xo"><h3>${SUBJ}</h3><div class="oh">${AV(k,40)}<div><div class="nm">${esc(n)} <small>&lt;${esc(e)}&gt;</small></div><small>to me</small></div></div></div></div>`;
 }
 function xMobile(p,n,e){
- const k=p[0],r=(o,i)=>`<div class="xr">${OA(o[0],40,o[2])}<div class="t"><div class="n"><span class="ell">${esc(o[0])}</span><span>${i+2}h</span></div><div class="sj ell">${esc(o[1])}</div><div class="pv ell">Details inside</div></div></div>`;
+ const k=p[0],r=(o,i)=>`<div class="xr">${OA(o[0],40,o[2],o[3])}<div class="t"><div class="n"><span class="ell">${esc(o[0])}</span><span>${i+2}h</span></div><div class="sj ell">${esc(o[1])}</div><div class="pv ell">Details inside</div></div></div>`;
  return `<div class="phone x" style="${xStyle(p)}">${statusBar}<div class="xh"><span>${esc(p[1])}</span><span>&#9998;</span></div>${r(OTH[0],0)}
- <div class="xr me">${AV(k,40)}<div class="t"><div class="n"><span class="ell">${esc(n)}</span><span>9:41 AM</span></div><div class="sj ell">${SUBJ}</div><div class="pv ell">${SNIP}</div></div></div>${r(OTH[1],1)}${r(OTH[2],2)}</div>`;
+ <div class="xr me">${AV(k,40)}<div class="t"><div class="n"><span class="ell">${esc(n)}</span><span>9:41 AM</span></div><div class="sj ell">${SUBJ}</div><div class="pv ell">${SNIP}</div></div></div>${r(OTH[1],1)}${r(OTH[2],2)}${r(OTH[3],3)}</div>`;
 }
 const SUPPORT_HTML=`<details class="sp"><summary>Provider support (BIMI Group infographic)</summary><p><b>Supports BIMI:</b> Apple, Google, Yahoo, Fastmail, Comcast, Zoho Mail, La Poste, Onet Poczta, Zone, Zoner, KDDI (au), NTT docomo, Cloudmark (a Proofpoint company, filtering software).<br><b>Considering BIMI:</b> BT, mail.com, Nifty, Qualitia, Seznam, Yahoo Japan, and one other provider.<br><b>Does not support BIMI:</b> Microsoft.<br><span style="color:#5f6368">Source: bimigroup.org/bimi-infographic (page shows "Last updated: May 2025"). Providers that have not published timelines are not shown.</span></p></details>`;
 function mockups(name,email){
@@ -268,6 +324,9 @@ $('lk').onsubmit=async ev=>{ev.preventDefault();ERR('');
   items[items.length-1].autoName=items[items.length-1].name;show(items.length-1);
  }catch(e){ERR(e.message)}finally{b.disabled=false;b.textContent='Look up'}
 };
+$('theme').onclick=()=>setTheme(!document.body.classList.contains('dark'),true);
+initTheme();
+loadSenderLogos();
 $('file').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
 $('name').oninput=e=>{if(cur<0)return;const it=items[cur];it.custom=e.target.value;
  it.name=e.target.value.trim()||it.autoName;
