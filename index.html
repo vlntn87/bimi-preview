@@ -118,16 +118,6 @@ body.dark .x .xr .pv,body.dark .x .xr .n span:last-child,body.dark .x .xo small{
 .spot .sf .lg{display:flex;gap:10px;align-items:center}.spot .sf img{width:26px;height:26px;border-radius:50%;background:#fff;display:block}
 body.dark .spot{background:#131314;border-color:#2e3033}body.dark .spot .sr{border-color:#2e3033}body.dark .spot .sr .n,body.dark .spot .sr .sj{color:#e3e3e3}
 body.dark .spot .sr .sj span{color:#9aa0a6}body.dark .spot .sr.me{background:#1e2f45}
-/* spotlight zoom */
-.spot{max-width:880px}
-.spot .sbody{height:600px;overflow:hidden;position:relative}
-.spot .sh{display:flex;gap:26px;align-items:center;padding:0 34px;height:52px;margin-top:-10px;opacity:.5}
-.spot .sh b{font-size:26px;color:#5f6368}.spot .sh span{flex:1;background:#eaf1fb;border-radius:28px;padding:12px 22px;font-size:20px;color:#5f6368;transform:translateY(-8px)}
-.spot .sr{padding:24px 34px;gap:30px}
-.spot .sr .n{font-size:30px}.spot .sr .sj{font-size:23px;margin-top:6px}
-.spot .sr.me{position:relative}.spot .sr.me .tag{position:absolute;right:26px;top:18px;width:150px;height:30px}.spav.anim img.b{inset:-1px;width:calc(100% + 2px) !important;height:calc(100% + 2px) !important}.spot .tag i{font-size:15px;padding:5px 14px;border-radius:16px}
-.spot .sf{padding:16px 30px;font-size:17px}.spot .sf img{width:34px;height:34px}
-body.dark .spot .sh b,body.dark .spot .sh span{color:#9aa0a6}body.dark .spot .sh span{background:#2d2f31}
 /* spotlight animation: letter avatar -> BIMI logo */
 .spav{position:relative;border:1px solid transparent}
 .spav .l{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:500}
@@ -137,6 +127,22 @@ body.dark .spot .sh b,body.dark .spot .sh span{color:#9aa0a6}body.dark .spot .sh
 .spot .tag{position:relative;width:118px;height:24px;flex:none}.spot .tag i{position:absolute;right:0;top:0;font-style:normal;font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;white-space:nowrap}
 .spot .tag .t1{background:#e8eaed;color:#5f6368;animation:fl 5s infinite}.spot .tag .t2{background:#0b84ff;color:#fff;opacity:0;animation:fb 5s infinite}
 @media (prefers-reduced-motion:reduce){.spav.anim .l,.spav.anim img.b,.spot .tag i{animation:none !important}.spav.anim img.b{opacity:1}.spav.anim .l{opacity:0}.spot .tag .t1{display:none}.spot .tag .t2{opacity:1}}
+/* spotlight: zoom-in animation */
+.spot .zw{height:440px;overflow:hidden;position:relative}
+.spot .zin{transform-origin:24px 217px;animation:zm 10s ease-in-out infinite}
+.spot .sh{display:flex;gap:18px;align-items:center;padding:0 26px;height:52px;opacity:.5}
+.spot .sh b{font-size:22px;color:#5f6368}.spot .sh span{flex:1;background:#eaf1fb;border-radius:24px;padding:9px 18px;font-size:16px;color:#5f6368}
+.spot .sr{height:110px;padding:0 26px;gap:20px;box-sizing:border-box}
+.spot .sr .n{font-size:22px}.spot .sr .sj{font-size:17px;margin-top:3px}
+.spot .ztag{position:absolute;right:16px;top:12px;width:130px;height:28px;z-index:3}
+.spot .ztag i{position:absolute;right:0;top:0;font-style:normal;font-size:13px;font-weight:700;padding:5px 12px;border-radius:14px;white-space:nowrap}
+.spot .ztag .a1{background:#e8eaed;color:#5f6368;animation:fl2 10s infinite}.spot .ztag .a2{background:#0b84ff;color:#fff;opacity:0;animation:fb2 10s infinite}
+.spot .spav.anim .l{animation:fl2 10s infinite}.spot .spav.anim img.b{animation:fb2 10s infinite}
+@keyframes zm{0%,30%{transform:scale(1)}46%,76%{transform:scale(2.3)}90%,100%{transform:scale(1)}}
+@keyframes fl2{0%,27%{opacity:1}33%,92%{opacity:0}98%,100%{opacity:1}}
+@keyframes fb2{0%,27%{opacity:0}33%,92%{opacity:1}98%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.spot .zin,.spot .ztag i{animation:none !important}.spot .ztag .a1{display:none}.spot .ztag .a2{opacity:1}}
+body.dark .spot .sh b,body.dark .spot .sh span{color:#9aa0a6}body.dark .spot .sh span{background:#2d2f31}
 #view{display:none}
 </style></head><body>
 <header>
@@ -285,12 +291,12 @@ const SUPPORT_HTML=`<details class="sp"><summary>Provider support (BIMI Group in
 function mockups(name,email){
  const F={gmail:[gmailMobile,gmailDesktop],apple:[appleMobile,appleDesktop],yahoo:[yahooMobile,yahooDesktop]};
  const sec=(c,label,m,d)=>`<h2>${label}</h2><div class="note" data-c="${c}"></div><div class="grid"><div><div class="cap">${label} mobile</div>${m}</div><div><div class="cap">${label} desktop</div>${d}</div></div>`;
- const spotRow=(o,i)=>`<div class="sr fade">${OA(o[0],104,o[2],o[3])}<div class="t"><div class="n ell">${esc(o[0])}</div><div class="sj"><b>${esc(o[1])}</b> <span>- Details inside</span></div></div></div>`;
+ const spotRow=(o,i)=>`<div class="sr fade">${OA(o[0],72,o[2],o[3])}<div class="t"><div class="n ell">${esc(o[0])}</div><div class="sj"><b>${esc(o[1])}</b> <span>- Details inside</span></div></div></div>`;
  const vm=SLOGO['valimail.com'];
- const SPOT=`<h2>Spotlight preview</h2><div class="note">Your logo highlighted in a busy inbox. Follows the certificate switch above.</div><div class="spot"><div class="sbody"><div class="sh"><b>Inbox</b><span>Search mail</span></div>
+ const SPOT=`<h2>Spotlight preview</h2><div class="note">Animation: letter avatar, then BIMI is applied and the view zooms in on your logo. Follows the certificate switch above.</div><div class="spot"><div class="zw"><div class="ztag" style="display:none"><i class="a1">Without BIMI</i><i class="a2">With BIMI</i></div><div class="zin"><div class="sh"><b>Inbox</b><span>Search mail</span></div>
  ${spotRow(OTH[1],0)}
- <div class="sr me"><span class="av spav" style="width:104px;height:104px;font-size:44px"></span><div class="t"><div class="n ell">${esc(name)}</div><div class="sj"><b>${SUBJ}</b> <span>- ${SNIP}</span></div></div><span class="tag" style="display:none"><i class="t1">Without BIMI</i><i class="t2">With BIMI</i></span></div>
- ${spotRow(OTH[2],1)}${spotRow(OTH[3],2)}</div>
+ <div class="sr me"><span class="av spav" style="width:72px;height:72px;font-size:30px"></span><div class="t"><div class="n ell">${esc(name)}</div><div class="sj"><b>${SUBJ}</b> <span>- ${SNIP}</span></div></div></div>
+ ${spotRow(OTH[2],1)}${spotRow(OTH[3],2)}</div></div>
  <div class="sf"><span class="lg">${vm?`<img src="${vm}" alt="">`:''}<span>Valimail</span></span><span>Logo preview from Valimail</span></div></div>`;
  return SUPPORT_HTML+SPOT+CLIENTS.map(([c,label])=>sec(c,label,F[c][0](name,email),F[c][1](name,email))).join('')+
   '<h2 style="margin-top:40px;border-top:1px solid #ccd0d5;padding-top:24px">Other mailbox providers</h2><div class="note">Simplified layouts. Brand colors only, not exact interfaces.</div>'+
@@ -303,9 +309,9 @@ function applyCert(){
   e.style.background=ok?'#fff':'#e37400';e.style.border=ok?'1px solid #e0e0e0':'none'});
  document.querySelectorAll('.spav').forEach(e=>{
   const ok=sup[cert].gmail,L=esc(it.name.trim().charAt(0).toUpperCase());let hue=0;for(const ch of it.name)hue=(hue*31+ch.charCodeAt(0))%360;
-  e.style.background='hsl('+hue+',28%,62%)';e.classList.toggle('anim',!!ok);
-  e.innerHTML=`<span class="l">${L}</span>`+(ok?`<img class="b" alt="" src="${it.uri}">`:'');
-  const tg=e.parentNode.querySelector('.tag');if(tg)tg.style.display=ok?'block':'none';
+  e.style.background='none';e.classList.toggle('anim',!!ok);
+  e.innerHTML=`<span class="l" style="background:hsl(${hue},28%,62%)">${L}</span>`+(ok?`<img class="b" alt="" src="${it.uri}">`:'');
+  const zt=document.querySelector('.ztag');if(zt)zt.style.display=ok?'block':'none';const zi=document.querySelector('.zin');if(zi)zi.style.animationPlayState=ok?'running':'paused';if(zi&&!ok)zi.style.transform='none';
  });
  document.querySelectorAll('.chk[data-k]').forEach(e=>e.style.display=chk[cert][e.dataset.k]?'inline-flex':'none');
  document.querySelectorAll('.note[data-c]').forEach(e=>{const c=e.dataset.c;e.textContent=(sup[cert][c]?'Logo shown. ':'Not shown here: letter avatar appears. ')+NOTES[c]});
