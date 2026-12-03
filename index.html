@@ -16,7 +16,7 @@ header h1{font-size:18px;margin:0;margin-right:6px}
 h2{margin:26px 0 8px;font-size:16px}
 .checks{background:#fff;border-radius:10px;padding:14px 18px;display:grid;gap:4px;border:1px solid #dde0e4}
 .checks div:before{display:inline-block;width:18px;font-weight:700}.ok:before{content:"\2713";color:#188038}
-.bad:before{content:"\2717";color:#d93025}.warn:before{content:"!";color:#e37400}
+.bad:before{content:"\2717";color:#d93025}.info:before{content:"\2022";color:#80868b}.hd{font-weight:700;margin-top:6px}.hd:before{content:""!important}.warn:before{content:"!";color:#e37400}
 
 .grid{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
 .av{border-radius:50%;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:500;background:#9aa0a6}
@@ -240,10 +240,26 @@ $('lk').onsubmit=async ev=>{ev.preventDefault();ERR('');
   const lines=[];if(j.record)lines.push(['ok','BIMI record found at '+j.foundAt+': '+j.record]);
   if(j.authorityUrl)lines.push(['ok','Certificate (a=) published: '+j.authorityUrl]);else if(j.record)lines.push(['warn','No certificate URL (a=) in the record: Gmail/Apple/Yahoo need a VMC or CMC to show the logo']);
   if(j.dmarc)lines.push([j.dmarcEnforced?'ok':'bad','DMARC '+j.dmarc+(j.dmarcEnforced?'':'  (BIMI needs p=quarantine or p=reject)')]);else lines.push(['bad','No DMARC record found (required for BIMI)']);
+  const fd=s=>new Date(s).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
+  const sv=(c,k)=>((c.subject.find(x=>x[0]===k)||[])[1]);
+  if(j.cert){const c=j.cert,L=lines.push.bind(lines);
+   L(['hd','Certificate details']);
+   L([c.type==='Unknown'?'warn':'ok','Type: '+c.type+(c.markType?' ('+c.markType+')':'')]);
+   L([c.expired?'bad':(c.notYetValid?'bad':(c.daysLeft<30?'warn':'ok')),'Valid '+fd(c.notBefore)+' to '+fd(c.notAfter)+(c.expired?'  (EXPIRED)':c.notYetValid?'  (not valid yet)':'  ('+c.daysLeft+' days left)')]);
+   L(['info','Issuer: '+(c.issuer.find(x=>x[0]==='Common name')||c.issuer[0]||['',''])[1]+((c.issuer.find(x=>x[0]==='Organization')||[])[1]?' ('+c.issuer.find(x=>x[0]==='Organization')[1]+')':'')]);
+   if(sv(c,'Organization'))L(['info','Organization: '+sv(c,'Organization')+[sv(c,'Locality'),sv(c,'State/Province'),sv(c,'Country')].filter(Boolean).map((x,i)=>i?', '+x:' - '+x).join('')]);
+   if(sv(c,'Trademark registration'))L(['info','Trademark registration: '+sv(c,'Trademark registration')+(sv(c,'Trademark country/region')?' ('+sv(c,'Trademark country/region')+')':'')]);
+   L([c.domainCovered?'ok':'bad','Domain covered by certificate: '+c.sans.join(', ')]);
+   L([c.hasLogotype?'ok':'bad','LogoType (BIMI) extension '+(c.hasLogotype?'present':'missing')]);
+   L([c.hasCT?'ok':'warn','Certificate Transparency (SCT) '+(c.hasCT?'present':'not found')]);
+   L([c.logoMatchesPublished===null?'warn':(c.logoMatchesPublished?'ok':'bad'),c.embeddedLogo?('Logo embedded in certificate '+(c.logoMatchesPublished?'matches':'does NOT match')+' the published SVG'):'No logo embedded in certificate']);
+   L([c.chainSignaturesValid===false?'bad':'ok','Certificate chain in file: '+c.chainLength+' cert(s)'+(c.chainSignaturesValid===null?'':c.chainSignaturesValid?', signatures valid':', signature check FAILED')]);
+   L(['info','Serial: '+c.serial]);L(['info','SHA-256 fingerprint: '+c.fingerprint256]);
+  }else if(j.certError)lines.push(['warn','Could not read certificate (a=): '+j.certError]);
   if(!j.svg){ERR((j.error||'Lookup failed')+(j.dmarc===undefined?'':'  DMARC: '+(j.dmarc?j.dmarcPolicy:'none found')));return}
   const svg=j.svg,uri=toUri(svg),t=svg.match(/<title[^>]*>([^<]+)<\/title>/);
   items.push({file:j.domain,svg,uri,name:t?t[1].trim():j.domain,email:'noreply@'+j.domain,
-   meta:lines.map(([l,m])=>`<div class="${l}">${esc(m)}</div>`).join(''),checks:await validate(svg,uri)});
+   meta:lines.map(([l,m])=>`<div class="${l==='hd'?'hd':l}">${esc(m)}</div>`).join(''),checks:await validate(svg,uri)});
   show(items.length-1);
  }catch(e){ERR(e.message)}finally{b.disabled=false;b.textContent='Look up'}
 };
