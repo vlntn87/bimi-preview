@@ -118,6 +118,15 @@ body.dark .x .xr .pv,body.dark .x .xr .n span:last-child,body.dark .x .xo small{
 .spot .sf .lg{display:flex;gap:10px;align-items:center}.spot .sf img{width:26px;height:26px;border-radius:50%;background:#fff;display:block}
 body.dark .spot{background:#131314;border-color:#2e3033}body.dark .spot .sr{border-color:#2e3033}body.dark .spot .sr .n,body.dark .spot .sr .sj{color:#e3e3e3}
 body.dark .spot .sr .sj span{color:#9aa0a6}body.dark .spot .sr.me{background:#1e2f45}
+/* spotlight animation: letter avatar -> BIMI logo */
+.spav{position:relative;border:1px solid transparent}
+.spav .l{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:500}
+.spav.anim .l{animation:fl 5s infinite}.spav.anim img.b{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:fb 5s infinite;background:#fff}
+@keyframes fl{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
+@keyframes fb{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+.spot .tag{position:relative;width:118px;height:24px;flex:none}.spot .tag i{position:absolute;right:0;top:0;font-style:normal;font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;white-space:nowrap}
+.spot .tag .t1{background:#e8eaed;color:#5f6368;animation:fl 5s infinite}.spot .tag .t2{background:#0b84ff;color:#fff;opacity:0;animation:fb 5s infinite}
+@media (prefers-reduced-motion:reduce){.spav.anim .l,.spav.anim img.b,.spot .tag i{animation:none !important}.spav.anim img.b{opacity:1}.spav.anim .l{opacity:0}.spot .tag .t1{display:none}.spot .tag .t2{opacity:1}}
 #view{display:none}
 </style></head><body>
 <header>
@@ -270,7 +279,7 @@ function mockups(name,email){
  const vm=SLOGO['valimail.com'];
  const SPOT=`<h2>Spotlight preview</h2><div class="note">Your logo highlighted in a busy inbox. Follows the certificate switch above.</div><div class="spot">
  ${spotRow(OTH[1],0)}
- <div class="sr me">${AV('gmail',72)}<div class="t"><div class="n ell">${esc(name)}</div><div class="sj"><b>${SUBJ}</b> <span>- ${SNIP}</span></div></div></div>
+ <div class="sr me"><span class="av spav" style="width:72px;height:72px;font-size:30px"></span><div class="t"><div class="n ell">${esc(name)}</div><div class="sj"><b>${SUBJ}</b> <span>- ${SNIP}</span></div></div><span class="tag" style="display:none"><i class="t1">Without BIMI</i><i class="t2">With BIMI</i></span></div>
  ${spotRow(OTH[2],1)}${spotRow(OTH[3],2)}
  <div class="sf"><span class="lg">${vm?`<img src="${vm}" alt="">`:''}<span>Valimail</span></span><span>Logo preview from Valimail</span></div></div>`;
  return SUPPORT_HTML+SPOT+CLIENTS.map(([c,label])=>sec(c,label,F[c][0](name,email),F[c][1](name,email))).join('')+
@@ -282,6 +291,12 @@ function applyCert(){
  document.querySelectorAll('.av[data-me="1"]').forEach(e=>{const ok=sup[cert][e.dataset.c];
   e.innerHTML=ok?`<img src="${it.uri}" alt="">`:esc(it.name.trim().charAt(0).toUpperCase());
   e.style.background=ok?'#fff':'#e37400';e.style.border=ok?'1px solid #e0e0e0':'none'});
+ document.querySelectorAll('.spav').forEach(e=>{
+  const ok=sup[cert].gmail,L=esc(it.name.trim().charAt(0).toUpperCase());let hue=0;for(const ch of it.name)hue=(hue*31+ch.charCodeAt(0))%360;
+  e.style.background='hsl('+hue+',28%,62%)';e.classList.toggle('anim',!!ok);
+  e.innerHTML=`<span class="l">${L}</span>`+(ok?`<img class="b" alt="" src="${it.uri}">`:'');
+  const tg=e.parentNode.querySelector('.tag');if(tg)tg.style.display=ok?'block':'none';
+ });
  document.querySelectorAll('.chk[data-k]').forEach(e=>e.style.display=chk[cert][e.dataset.k]?'inline-flex':'none');
  document.querySelectorAll('.note[data-c]').forEach(e=>{const c=e.dataset.c;e.textContent=(sup[cert][c]?'Logo shown. ':'Not shown here: letter avatar appears. ')+NOTES[c]});
 }
