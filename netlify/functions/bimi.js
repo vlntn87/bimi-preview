@@ -4,9 +4,9 @@ const dns = require("dns").promises;
 const net = require("net");
 
 const MAX_SVG = 200000;
-const json = (code, body) => ({
+const json = (code, body, cache) => ({
   statusCode: code,
-  headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+  headers: { "Content-Type": "application/json", "Cache-Control": cache || "no-store" },
   body: JSON.stringify(body),
 });
 
@@ -158,11 +158,11 @@ exports.handler = async (event) => {
     const svg = await getPublic(logoUrl, "image/svg+xml");
     if (!/<svg\b/i.test(svg)) return json(422, { ...base, logoUrl, authorityUrl, error: "The logo URL did not return an SVG" });
     let cert = null, certError = null;
-    if (authorityUrl) {
+    if (authorityUrl && !q.nocert) {
       try { cert = analyzeCert(await getPublic(authorityUrl, "application/x-pem-file,*/*"), domain, svg); }
       catch (e) { certError = String(e.message || e); }
     }
-    return json(200, { ...base, logoUrl, authorityUrl, svg, cert, certError });
+    return json(200, { ...base, logoUrl, authorityUrl, svg, cert, certError }, q.nocert ? "public, max-age=3600" : undefined);
   } catch (e) {
     return json(500, { error: String(e.message || e) });
   }
