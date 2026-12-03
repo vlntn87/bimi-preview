@@ -102,6 +102,8 @@ const CLIENTS=[['gmail','Gmail'],['apple','Apple Mail'],['yahoo','Yahoo Mail']];
 const OTHERP=[['fastmail','Fastmail','#0067b9','#e6f1fb'],['zoho','Zoho Mail','#d6322e','#fdeceb'],['comcast','Comcast / Xfinity','#2b2b2b','#efe9f8'],['onet','Onet Poczta','#0072bc','#e6f2fa'],['laposte','La Poste (laposte.net)','#ffd800','#fff8cc','#1a1a1a'],['outlook','Microsoft Outlook','#0f6cbd','#e5f0fa']];
 const OTH=[['Google Calendar','Invitation: Weekly sync','#4285f4'],['Amazon','Your order has shipped','#f29900'],['LinkedIn','You appeared in 12 searches','#0a66c2']];
 
+const GENERIC=/(^|[-_ .])(bimi|svg|tiny|ps|untitled|layer|artboard|logo|image)([-_ .\d]|$)/i;
+const pickName=(title,fallback)=>(title&&!GENERIC.test(title.trim())?title.trim():fallback);
 function toUri(svg){return 'data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(svg)))}
 
 async function validate(svg,uri){
@@ -128,7 +130,9 @@ async function validate(svg,uri){
   const d=g.getImageData(0,0,N,N).data;let rmax=0,x0=N,x1=0,y0=N,y1=0,any=false;
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=(y*N+x)*4;
    if(d[i]+d[i+1]+d[i+2]<735){any=true;const r=Math.hypot(x-(N-1)/2,y-(N-1)/2);if(r>rmax)rmax=r;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
-  if(any){const f=rmax/(N/2);add(f<0.99?'ok':'warn','Circle crop: farthest artwork at '+Math.round(f*100)+'% of radius'+(f<0.99?'':' (may be clipped)'));
+  if(any){const f=rmax/(N/2);const px=(x,y)=>{const i=(y*N+x)*4;return d[i]+d[i+1]+d[i+2]<735};const fullBleed=px(0,0)&&px(N-1,0)&&px(0,N-1)&&px(N-1,N-1);
+   if(f>=0.99&&fullBleed)add('ok','Circle crop: full-bleed background, so the circle trims the corners (expected; keep key artwork near the center)');
+   else add(f<0.99?'ok':'warn','Circle crop: farthest artwork at '+Math.round(f*100)+'% of radius'+(f<0.99?'':' (may be clipped)'));
    const off=Math.max(Math.abs((x0+x1)/2-(N-1)/2),Math.abs((y0+y1)/2-(N-1)/2))/(N/100);
    add(off<1.5?'ok':'warn','Centering: artwork box off-center by '+off.toFixed(1)+'%')}
  }catch(e){add('warn','Could not render SVG for circle check')}
@@ -225,9 +229,9 @@ async function addFiles(files){
   const svg=await f.text();
   if(!/<svg\b/i.test(svg)){alert(f.name+' does not look like an SVG');continue}
   const uri=toUri(svg),t=svg.match(/<title[^>]*>([^<]+)<\/title>/);
-  items.push({file:f.name,svg,uri,name:(t?t[1].trim():f.name.replace(/\.svg$/i,'')),checks:await validate(svg,uri)});
+  items.push({file:f.name,svg,uri,autoName:'',name:pickName(t&&t[1],f.name.replace(/\.svg$/i,'')),checks:await validate(svg,uri)});
  }
- if(items.length)show(items.length-1);
+ if(items.length){items.forEach(i=>{if(!i.autoName)i.autoName=i.name});show(items.length-1)}
 }
 const ERR=m=>{const e=$('err');e.style.display=m?'block':'none';e.textContent=m||''};
 $('lk').onsubmit=async ev=>{ev.preventDefault();ERR('');
@@ -258,14 +262,15 @@ $('lk').onsubmit=async ev=>{ev.preventDefault();ERR('');
   }else if(j.certError)lines.push(['warn','Could not read certificate (a=): '+j.certError]);
   if(!j.svg){ERR((j.error||'Lookup failed')+(j.dmarc===undefined?'':'  DMARC: '+(j.dmarc?j.dmarcPolicy:'none found')));return}
   const svg=j.svg,uri=toUri(svg),t=svg.match(/<title[^>]*>([^<]+)<\/title>/);
-  items.push({file:j.domain,svg,uri,name:t?t[1].trim():j.domain,email:'noreply@'+j.domain,
+  const org=j.cert&&((j.cert.subject.find(x=>x[0]==='Organization')||[])[1]);
+  items.push({file:j.domain,svg,uri,autoName:'',name:pickName(t&&t[1],org||j.domain),email:'noreply@'+j.domain,
    meta:lines.map(([l,m])=>`<div class="${l==='hd'?'hd':l}">${esc(m)}</div>`).join(''),checks:await validate(svg,uri)});
-  show(items.length-1);
+  items[items.length-1].autoName=items[items.length-1].name;show(items.length-1);
  }catch(e){ERR(e.message)}finally{b.disabled=false;b.textContent='Look up'}
 };
 $('file').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
 $('name').oninput=e=>{if(cur<0)return;const it=items[cur];it.custom=e.target.value;
- it.name=e.target.value.trim()||(it.svg.match(/<title[^>]*>([^<]+)<\/title>/)||[0,it.file.replace(/\.svg$/i,'')])[1].trim();
+ it.name=e.target.value.trim()||it.autoName;
  $('mock').innerHTML=mockups(it.name,it.email||'noreply@example.com');applyCert()};
 document.querySelectorAll('input[name=cert]').forEach(i=>i.onchange=applyCert);
 const dz=$('drop');dz.onclick=()=>$('file').click();
