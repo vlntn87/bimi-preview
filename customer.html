@@ -145,20 +145,23 @@ body.dark .spot .sr .sj span{color:#9aa0a6}body.dark .spot .sr.me{background:#1e
 @media (prefers-reduced-motion:reduce){.spot .zin,.spot .ztag i{animation:none !important}.spot .ztag .a1{display:none}.spot .ztag .a2{opacity:1}}
 body.dark .spot .sh b,body.dark .spot .sh span{color:#9aa0a6}body.dark .spot .sh span{background:#2d2f31}
 #view{display:none}
-#view>h2,#checks,#meta,.note[data-c],#tabs{display:none !important}
+#view>h2,#checks,#meta,.note[data-c]{display:none !important}
 #drop.done{display:none}
 </style></head><body>
 <header>
  <h1>BIMI Logo Preview</h1>
  <form id="lk" style="display:flex;gap:8px;align-items:center"><input type="text" id="dom" placeholder="Domain, e.g. example.com" style="width:230px"><button class="btn" id="lkb" type="submit">Preview</button></form>
- <input id="file" type="file" hidden><input type="text" id="name" hidden>
+ <button class="btn" type="button" id="upbtn" style="background:#fff;color:#1a73e8;border:1px solid #1a73e8" onclick="document.getElementById('file').click()">Upload SVG</button>
+ <input id="file" type="file" accept=".svg,image/svg+xml" hidden>
+ <input type="text" id="name" placeholder="Brand name (optional)">
+ <button class="btn" type="button" id="share" style="background:#26a269" disabled>Copy share link</button><span id="toast" style="font-size:13px;color:#188038;display:none">Link copied</span>
  <button class="btn" id="theme" type="button" style="background:#fff;color:#444;border:1px solid #cfd3d8;margin-left:auto">Dark mode</button>
  <div class="ctl" style="display:none">Certificate:
   <label><input type="radio" name="cert" value="vmc" checked> VMC</label>
   <label><input type="radio" name="cert" value="cmc"> CMC</label>
   <label><input type="radio" name="cert" value="none"> No certificate</label></div>
 </header>
-<div id="drop" style="cursor:default"><b>See your logo in your customers' inboxes</b>Enter your domain above to preview how your logo appears in Gmail, Apple Mail and Yahoo Mail.</div>
+<div id="drop" style="cursor:default"><b>See your logo in your customers' inboxes</b>Enter your domain above, or upload an SVG file, to preview how your logo appears in Gmail, Apple Mail and Yahoo Mail.</div>
 <div id="err" style="display:none;margin:0 28px;background:#fce8e6;color:#c5221f;border-radius:8px;padding:10px 14px"></div>
 <div id="tabs"></div>
 <main id="view"><div id="meta" class="checks" style="display:none;margin-top:14px"></div><h2>SVG checks</h2><div class="checks" id="checks"></div><div id="mock"></div></main>
@@ -185,6 +188,27 @@ async function loadSenderLogos(){
  }));
  if(fresh){try{localStorage.setItem('bimi-sender-logos',JSON.stringify({ts:Date.now(),data:cache}))}catch(e){}}
  if(Object.keys(SLOGO).length&&cur>=0){const it=items[cur];$('mock').innerHTML=mockups(it.name,it.email||'noreply@example.com');applyCert()}
+}
+const b64u={enc:b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),dec:s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}};
+async function gz(text,mode){const S=mode==='c'?CompressionStream:DecompressionStream;const st=(mode==='c'?new Blob([text]):new Blob([text])).stream().pipeThrough(new S('gzip'));return new Response(st).arrayBuffer()}
+async function shareLink(){
+ const it=items[cur];if(!it)return null;const base=location.origin+location.pathname;
+ if(it.domain)return base+'?domain='+encodeURIComponent(it.domain);
+ const buf=await gz(it.svg,'c');const link=base+'#svg='+b64u.enc(buf)+(it.custom?'&n='+encodeURIComponent(it.custom):'');
+ return link.length>60000?null:link;
+}
+function toast(msg,bad){const t=$('toast');t.textContent=msg;t.style.color=bad?'#c5221f':'#188038';t.style.display='inline';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2600)}
+async function doShare(){
+ try{const l=await shareLink();if(!l){toast('This SVG is too large to share as a link',true);return}
+  try{await navigator.clipboard.writeText(l)}catch(e){const ta=document.createElement('textarea');ta.value=l;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}
+  toast('Link copied')}catch(e){toast('Could not create a link',true)}
+}
+async function loadFromHash(){
+ const m=location.hash.match(/^#svg=([^&]+)(?:&n=(.*))?$/);if(!m)return false;
+ try{const bytes=b64u.dec(m[1]);const st=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));const svg=await new Response(st).text();
+  await addFiles([new File([svg],'logo.svg',{type:'image/svg+xml'})]);
+  if(m[2]){const n=decodeURIComponent(m[2]);const it=items[cur];it.custom=n;it.name=n;$('name').value=n;show(cur)}
+  return true}catch(e){return false}
 }
 function initTheme(){
  let saved=null;try{saved=localStorage.getItem('bimi-theme')}catch(e){}
@@ -318,7 +342,7 @@ function show(i){
  cur=i;const it=items[i];$('view').style.display='block';
  $('checks').innerHTML=it.checks.map(([l,m])=>`<div class="${l}">${esc(m)}</div>`).join('');
  $('mock').innerHTML=mockups(it.name,it.email||'noreply@example.com');
- $('name').value=it.custom||'';
+ $('name').value=it.custom||'';$('share').disabled=false;
  const m=$('meta');m.style.display=it.meta?'grid':'none';m.innerHTML=it.meta||'';applyCert();tabs();
 }
 function tabs(){
@@ -333,7 +357,7 @@ async function addFiles(files){
   const uri=toUri(svg),t=svg.match(/<title[^>]*>([^<]+)<\/title>/);
   items.push({file:f.name,svg,uri,autoName:'',name:pickName(t&&t[1],f.name.replace(/\.svg$/i,'')),checks:await validate(svg,uri)});
  }
- if(items.length){items.forEach(i=>{if(!i.autoName)i.autoName=i.name});show(items.length-1)}
+ if(items.length){items.forEach(i=>{if(!i.autoName)i.autoName=i.name});show(items.length-1);$('drop').classList.add('done')}
 }
 const ERR=m=>{const e=$('err');e.style.display=m?'block':'none';e.textContent=m||''};
 $('lk').onsubmit=async ev=>{ev.preventDefault();ERR('');
@@ -365,23 +389,25 @@ $('lk').onsubmit=async ev=>{ev.preventDefault();ERR('');
   if(!j.svg){ERR("We couldn't find a BIMI logo for "+d+". Please check the domain and try again.");return}
   const svg=j.svg,uri=toUri(svg),t=svg.match(/<title[^>]*>([^<]+)<\/title>/);
   const org=j.cert&&((j.cert.subject.find(x=>x[0]==='Organization')||[])[1]);
-  items.push({file:j.domain,svg,uri,autoName:'',name:pickName(t&&t[1],org||j.domain),email:'noreply@'+j.domain,
+  items.push({file:j.domain,domain:j.domain,svg,uri,autoName:'',name:pickName(t&&t[1],org||j.domain),email:'noreply@'+j.domain,
    meta:lines.map(([l,m])=>`<div class="${l==='hd'?'hd':l}">${esc(m)}</div>`).join(''),checks:await validate(svg,uri)});
   items[items.length-1].autoName=items[items.length-1].name;{const t=(j.cert&&j.cert.type)||'';const v=/CMC/.test(t)?'cmc':'vmc';const r=document.querySelector('input[name=cert][value='+v+']');if(r)r.checked=true}
   show(items.length-1);$('drop').classList.add('done');
  }catch(e){ERR(e.message)}finally{b.disabled=false;b.textContent='Preview'}
 };
+$('share').onclick=doShare;
 $('theme').onclick=()=>setTheme(!document.body.classList.contains('dark'),true);
 initTheme();
 loadSenderLogos();
+loadFromHash();
 {const q=new URLSearchParams(location.search).get('domain');if(q&&/^[a-z0-9.-]+$/i.test(q)){$('dom').value=q;setTimeout(()=>$('lk').dispatchEvent(new Event('submit',{cancelable:true})),0)}}
 $('file').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
 $('name').oninput=e=>{if(cur<0)return;const it=items[cur];it.custom=e.target.value;
  it.name=e.target.value.trim()||it.autoName;
  $('mock').innerHTML=mockups(it.name,it.email||'noreply@example.com');applyCert()};
 document.querySelectorAll('input[name=cert]').forEach(i=>i.onchange=applyCert);
-const dz=$('drop');
+const dz=$('drop');dz.onclick=()=>$('file').click();
 ['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));
 ['dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));
-document.addEventListener('drop',e=>e.preventDefault());
+document.addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));
 </script></body></html>
