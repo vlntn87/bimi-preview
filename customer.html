@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>BIMI Logo Preview</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px -apple-system,Segoe UI,Roboto,sans-serif;background:#eef0f3;color:#202124}
+header{background:#fff;padding:16px 28px;border-bottom:1px solid #dde0e4;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;margin-right:6px}
+.btn{background:#1a73e8;color:#fff;border:0;border-radius:6px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:#1558b0}input[type=text]{font:inherit;padding:8px;border:1px solid #cfd3d8;border-radius:6px;width:190px}
+.ctl label{margin-right:12px;cursor:pointer}
+#drop{margin:24px 28px;border:2px dashed #aab1ba;border-radius:12px;background:#fff;padding:46px;text-align:center;color:#5f6368}
+#drop.over{border-color:#1a73e8;background:#e8f0fe}#drop b{display:block;font-size:17px;color:#202124;margin-bottom:6px}
+#tabs{padding:14px 28px 0;display:flex;gap:8px;flex-wrap:wrap}
+.tab{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #dde0e4;border-radius:20px;padding:4px 12px 4px 4px;cursor:pointer;font-size:13px}
+.tab.on{border-color:#1a73e8;background:#e8f0fe}.tab img{width:26px;height:26px;border-radius:50%;border:1px solid #ddd;background:#fff}
+.tab .x{color:#80868b;margin-left:4px}main{padding:8px 28px 30px;max-width:1500px;margin:auto}
+h2{margin:26px 0 8px;font-size:16px}
+.checks{background:#fff;border-radius:10px;padding:14px 18px;display:grid;gap:4px;border:1px solid #dde0e4}
+.checks div:before{display:inline-block;width:18px;font-weight:700}.ok:before{content:"\2713";color:#188038}
+.bad:before{content:"\2717";color:#d93025}.info:before{content:"\2022";color:#80868b}.hd{font-weight:700;margin-top:6px}.hd:before{content:""!important}.warn:before{content:"!";color:#e37400}
+
+.grid{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.av{border-radius:50%;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:500;background:#9aa0a6}
+.av img{width:100%;height:100%;display:block;background:#fff}.av img.ext{position:absolute;inset:0;border-radius:50%}
+.chk{width:15px;height:15px;border-radius:50%;background:#1a73e8;color:#fff;font-size:10px;align-items:center;justify-content:center;flex:none}
+.note{font-size:12px;color:#5f6368;margin:0 0 8px;min-height:14px}
+.cap{font-size:11px;color:#5f6368;text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}
+/* phone frame */
+.phone{width:340px;border:9px solid #1f1f1f;border-radius:38px;background:#fff;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.sb{display:flex;justify-content:space-between;padding:10px 22px 4px;font-size:12px;font-weight:600}
+/* desktop frame */
+.win{width:700px;border:1px solid #cfd3d8;border-radius:10px;background:#fff;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.tb{height:30px;background:#e9ebee;display:flex;gap:6px;align-items:center;padding:0 12px}.tb i{width:10px;height:10px;border-radius:50%;background:#c4c7cc;display:block}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Gmail */
+.g{font-family:Roboto,"Google Sans",Arial,sans-serif}
+.g .srch{margin:6px 12px 10px;background:#eaf1fb;border-radius:24px;padding:10px 16px;color:#5f6368;font-size:14px}
+.g .gm{display:flex;gap:14px;padding:10px 16px;align-items:flex-start}.g .gm .t{flex:1;min-width:0}
+.g .gm .n{display:flex;justify-content:space-between;font-weight:700;font-size:15px;color:#202124}.g .gm .n span:last-child{font-size:12px;color:#202124;font-weight:700}
+.g .gm .sj{font-size:14px;color:#202124;font-weight:700}.g .gm .pv{font-size:13px;color:#5f6368}
+.g .gr{display:grid;grid-template-columns:28px 24px 36px 170px 1fr 70px;gap:6px;align-items:center;padding:0 14px;height:46px;border-bottom:1px solid #eee;font-size:14px}
+.g .gr b{font-weight:700}.g .gr.me{background:#f2f6fc;box-shadow:inset 3px 0 #1a73e8}.g .box{width:16px;height:16px;border:2px solid #9aa0a6;border-radius:2px}.g .star{color:#c4c7cc;font-size:17px}
+.g .ot{padding:16px 22px;border-top:1px solid #e0e0e0}.g .ot h3{margin:0 0 16px;font-size:22px;font-weight:400;color:#202124}
+.g .oh{display:flex;gap:12px;align-items:flex-start}.g .oh .nm{font-size:14px;font-weight:700;display:flex;gap:5px;align-items:center}.g .oh small{font-weight:400;color:#5f6368;font-size:12px}
+/* Apple */
+.a{font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;background:#fff}
+.a .ttl{font-size:30px;font-weight:700;padding:6px 16px 8px}
+.a .ar{display:flex;gap:8px;padding:10px 12px 10px 6px;align-items:flex-start}.a .ar .dot{width:10px;height:10px;border-radius:50%;background:#0a84ff;margin:15px 2px 0 4px;flex:none}.a .ar .dot.o{background:transparent}
+.a .ar .t{flex:1;min-width:0;border-bottom:1px solid #e5e5ea;padding-bottom:10px;margin-bottom:-10px}
+.a .ar .n{display:flex;justify-content:space-between;font-weight:600;font-size:15px}.a .ar .n span:last-child{font-weight:400;color:#8e8e93;font-size:14px}
+.a .ar .sj{font-size:14px}.a .ar .pv{font-size:14px;color:#8e8e93;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.a .mac{display:grid;grid-template-columns:260px 1fr}.a .ml{border-right:1px solid #e5e5ea;background:#f7f7f8}
+.a .mr{display:flex;gap:9px;padding:9px 10px;border-bottom:1px solid #e5e5ea;margin:2px 6px;border-radius:8px;border:0}.a .mr.me{background:#0a84ff;color:#fff}.a .mr.me .pv,.a .mr.me .tm{color:#dbe9ff}
+.a .mr .t{flex:1;min-width:0}.a .mr .n{display:flex;justify-content:space-between;font-weight:600;font-size:13px}.a .mr .n span:last-child{font-weight:400;font-size:12px}.a .mr .sj{font-size:12px}.a .mr .pv{font-size:12px;color:#8e8e93}
+.a .mo{padding:18px 20px}.a .mo .oh{display:flex;gap:12px;align-items:center}.a .mo h3{margin:14px 0 0;font-size:17px}.a .mo .nm{font-weight:600;font-size:14px;display:flex;gap:5px;align-items:center}.a .mo small{color:#8e8e93;font-size:12px}
+.a .chk{background:#0a84ff}
+/* Yahoo */
+.y{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;background:#fff}
+.y .yh{background:#6001d2;color:#fff;padding:10px 16px;font-weight:700;font-size:15px;display:flex;justify-content:space-between}
+.y .yr{display:flex;gap:12px;padding:11px 14px;border-bottom:1px solid #eee;align-items:flex-start}.y .yr .t{flex:1;min-width:0}
+.y .yr .n{display:flex;justify-content:space-between;font-weight:700;font-size:14px;color:#1d2228}.y .yr .n span:last-child{font-weight:400;font-size:12px;color:#5b636a}
+.y .yr .sj{font-size:13px;color:#1d2228}.y .yr .pv{font-size:13px;color:#5b636a}
+.y .yd{display:grid;grid-template-columns:24px 40px 160px 1fr 70px;gap:8px;align-items:center;padding:0 14px;height:48px;border-bottom:1px solid #eee;font-size:14px}.y .yd.me{background:#f5f0ff;box-shadow:inset 3px 0 #6001d2}.y .yd b{font-weight:700}
+.y .yo{padding:18px 22px;border-top:1px solid #e0e4e9}.y .yo h3{margin:0 0 14px;font-size:20px;font-weight:500}.y .yo .oh{display:flex;gap:12px;align-items:center}.y .yo .nm{font-weight:700;display:flex;gap:5px;align-items:center}.y .yo small{color:#5b636a;font-weight:400}
+.y .chk{background:#6001d2}
+
+.x{font-family:"Segoe UI",Helvetica,Arial,sans-serif;background:#fff}
+.x .xh{background:var(--ac);color:var(--fg,#fff);padding:10px 16px;font-weight:700;font-size:15px;display:flex;justify-content:space-between}
+.x .xr{display:flex;gap:12px;padding:10px 14px;border-bottom:1px solid #eee;align-items:flex-start}.x .xr.me{background:var(--bg)}.x .xr .t{flex:1;min-width:0}
+.x .xr .n{display:flex;justify-content:space-between;font-weight:700;font-size:14px}.x .xr .n span:last-child{font-weight:400;font-size:12px;color:#666}
+.x .xr .sj{font-size:13px}.x .xr .pv{font-size:13px;color:#666}
+.x .xd{display:grid;grid-template-columns:160px 1fr;min-height:150px}.x .xn{background:#f6f7f9;border-right:1px solid #e3e5e8;padding:12px;font-size:13px;color:#444;line-height:2}
+.x .xo{padding:16px 20px;border-top:1px solid #e3e5e8}.x .xo h3{margin:0 0 12px;font-size:18px;font-weight:500}.x .xo .oh{display:flex;gap:12px;align-items:center}
+.x .xo .nm{font-weight:700;display:flex;gap:5px;align-items:center}.x .xo small{color:#666;font-weight:400}.x .chk{background:var(--ac)}
+details.sp{background:#fff;border:1px solid #dde0e4;border-radius:10px;padding:10px 16px;margin:14px 0;font-size:13px}details.sp summary{cursor:pointer;font-weight:600}
+details.sp p{margin:8px 0 0;line-height:1.6}
+/* mockup classes used by dark mode */
+.g .gm.me{background:#f2f6fc}.g .gmo{border-top:1px solid #e0e0e0;padding:14px 16px}.g .gmo-t{font-size:19px;margin-bottom:12px}
+.g .gmo-n{font-weight:700;font-size:14px;display:flex;gap:5px;align-items:center;color:#202124}.g .gmo-s{font-size:12px;color:#5f6368}.g .gmo>div:last-child,.g .gmo .oh{display:flex;gap:12px;align-items:center}
+.y .yr.me{background:#f5f0ff}.a .mop{font-size:13px;color:#3a3a3c}
+/* ---------- dark mode ---------- */
+body.dark{background:#121316;color:#e8eaed;color-scheme:dark}
+body.dark header{background:#1b1c1f;border-color:#2e3033}
+body.dark input[type=text]{background:#26282b;color:#e8eaed;border-color:#3c4043}
+body.dark #theme,body.dark header .btn[type=button]{background:#26282b !important;color:#e8eaed !important;border-color:#3c4043 !important}
+body.dark #drop{background:#1b1c1f;border-color:#5f6368;color:#9aa0a6}body.dark #drop b{color:#e8eaed}body.dark #drop.over{background:#1e2a3d;border-color:#8ab4f8}
+body.dark #err{background:#3b1f1e !important;color:#f28b82 !important}
+body.dark .tab{background:#1b1c1f;border-color:#2e3033;color:#e8eaed}body.dark .tab.on{background:#1e2a3d;border-color:#8ab4f8}body.dark .tab img{border-color:#3c4043}
+body.dark .checks,body.dark details.sp{background:#1b1c1f;border-color:#2e3033;color:#e8eaed}
+body.dark .note,body.dark .cap,body.dark details.sp span{color:#9aa0a6 !important}
+body.dark h2{color:#e8eaed}
+body.dark .ok:before{color:#81c995}body.dark .bad:before{color:#f28b82}body.dark .warn:before{color:#fdd663}
+body.dark .phone{border-color:#000;background:#202124;color:#e8eaed}
+body.dark .win{background:#202124;border-color:#3c4043;color:#e8eaed}body.dark .tb{background:#2d2f31}body.dark .tb i{background:#5f6368}
+body.dark .av[data-me="1"]{border-color:#3c4043 !important}
+/* Gmail dark */
+body.dark .g{background:#131314;color:#e3e3e3}body.dark .g .srch{background:#2d2f31;color:#c4c7c5}
+body.dark .g .gm .n,body.dark .g .gm .n span:last-child,body.dark .g .gm .sj{color:#e3e3e3}body.dark .g .gm .pv{color:#9aa0a6}
+body.dark .g .gm.me,body.dark .g .gr.me{background:#1e2f45}body.dark .g .gr{border-color:#2e3033;color:#e3e3e3}body.dark .g .gr span[style]{color:#9aa0a6 !important}
+body.dark .g .ot,body.dark .g .gmo{border-color:#2e3033}body.dark .g .ot h3,body.dark .g .gmo-t,body.dark .g .gmo-n{color:#e3e3e3}body.dark .g .oh small,body.dark .g .gmo-s{color:#9aa0a6}
+body.dark .g .box{border-color:#9aa0a6}body.dark .g .star{color:#5f6368}
+/* Apple dark */
+body.dark .a{background:#000;color:#fff}body.dark .a .ttl{color:#fff}body.dark .a .ar .t{border-color:#38383a}
+body.dark .a .ml{background:#1c1c1e;border-color:#38383a}body.dark .a .mr .pv{color:#8e8e93}body.dark .a .mop{color:#d1d1d6}body.dark .a .mo small{color:#8e8e93}
+/* Yahoo dark */
+body.dark .y{background:#101518;color:#e1e5e8}body.dark .y .yr{border-color:#2a2f33}body.dark .y .yr .n,body.dark .y .yr .sj{color:#e1e5e8}
+body.dark .y .yr .pv,body.dark .y .yr .n span:last-child,body.dark .y .yd span[style],body.dark .y .yo small{color:#9aa4ab !important}
+body.dark .y .yr.me{background:#241a3a}body.dark .y .yd{border-color:#2a2f33;color:#e1e5e8}body.dark .y .yd.me{background:#241a3a}body.dark .y .yo{border-color:#2a2f33}body.dark .y .yo h3{color:#e1e5e8}
+/* generic providers dark */
+body.dark .x{background:#1b1c1f;color:#e8eaed}body.dark .x .xr{border-color:#2e3033}body.dark .x .xr.me{background:#26303d}
+body.dark .x .xr .pv,body.dark .x .xr .n span:last-child,body.dark .x .xo small{color:#9aa0a6}body.dark .x .xn{background:#222426;border-color:#2e3033;color:#b8bcc2}body.dark .x .xo{border-color:#2e3033}
+/* spotlight preview */
+.spot{max-width:760px;border-radius:14px;overflow:hidden;border:1px solid #dde0e4;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.08);font-family:Inter,Roboto,-apple-system,Segoe UI,Arial,sans-serif}
+.spot .sr{display:flex;gap:18px;align-items:center;padding:18px 24px;border-bottom:1px solid #eef0f2;border-left:5px solid transparent}
+.spot .sr .t{flex:1;min-width:0}.spot .sr .n{font-size:20px;font-weight:700;color:#202124}.spot .sr .sj{font-size:17px;color:#202124;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spot .sr .sj b{font-weight:700}.spot .sr .sj span{color:#5f6368}
+.spot .sr.me{background:#f5f7fd;border-left-color:#0b84ff}.spot .sr.fade{opacity:.42}
+.spot .sf{background:#1d0a4a;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;font-size:14px;font-weight:600;border-top:3px solid #0b84ff}
+.spot .sf .lg{display:flex;gap:10px;align-items:center}.spot .sf img{width:26px;height:26px;border-radius:50%;background:#fff;display:block}
+body.dark .spot{background:#131314;border-color:#2e3033}body.dark .spot .sr{border-color:#2e3033}body.dark .spot .sr .n,body.dark .spot .sr .sj{color:#e3e3e3}
+body.dark .spot .sr .sj span{color:#9aa0a6}body.dark .spot .sr.me{background:#1e2f45}
+/* spotlight animation: letter avatar -> BIMI logo */
+.spav{position:relative;border:1px solid transparent}
+.spav .l{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:500}
+.spav.anim .l{animation:fl 5s infinite}.spav.anim img.b{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:fb 5s infinite;background:#fff}
+@keyframes fl{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
+@keyframes fb{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+.spot .tag{position:relative;width:118px;height:24px;flex:none}.spot .tag i{position:absolute;right:0;top:0;font-style:normal;font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;white-space:nowrap}
+.spot .tag .t1{background:#e8eaed;color:#5f6368;animation:fl 5s infinite}.spot .tag .t2{background:#0b84ff;color:#fff;opacity:0;animation:fb 5s infinite}
+@media (prefers-reduced-motion:reduce){.spav.anim .l,.spav.anim img.b,.spot .tag i{animation:none !important}.spav.anim img.b{opacity:1}.spav.anim .l{opacity:0}.spot .tag .t1{display:none}.spot .tag .t2{opacity:1}}
+/* spotlight: zoom-in animation */
+.spot .zw{height:440px;overflow:hidden;position:relative}
+.spot .zin{transform-origin:24px 217px;animation:zm 10s ease-in-out infinite}
+.spot .sh{display:flex;gap:18px;align-items:center;padding:0 26px;height:52px;opacity:.5}
+.spot .sh b{font-size:22px;color:#5f6368}.spot .sh span{flex:1;background:#eaf1fb;border-radius:24px;padding:9px 18px;font-size:16px;color:#5f6368}
+.spot .sr{height:110px;padding:0 26px;gap:20px;box-sizing:border-box}
+.spot .sr .n{font-size:22px}.spot .sr .sj{font-size:17px;margin-top:3px}
+.spot .ztag{position:absolute;right:16px;top:12px;width:130px;height:28px;z-index:3}
+.spot .ztag i{position:absolute;right:0;top:0;font-style:normal;font-size:13px;font-weight:700;padding:5px 12px;border-radius:14px;white-space:nowrap}
+.spot .ztag .a1{background:#e8eaed;color:#5f6368;animation:fl2 10s infinite}.spot .ztag .a2{background:#0b84ff;color:#fff;opacity:0;animation:fb2 10s infinite}
+.spot .spav.anim .l{animation:fl2 10s infinite}.spot .spav.anim img.b{animation:fb2 10s infinite}
+@keyframes zm{0%,30%{transform:scale(1)}46%,76%{transform:scale(2.3)}90%,100%{transform:scale(1)}}
+@keyframes fl2{0%,27%{opacity:1}33%,92%{opacity:0}98%,100%{opacity:1}}
+@keyframes fb2{0%,27%{opacity:0}33%,92%{opacity:1}98%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.spot .zin,.spot .ztag i{animation:none !important}.spot .ztag .a1{display:none}.spot .ztag .a2{opacity:1}}
+body.dark .spot .sh b,body.dark .spot .sh span{color:#9aa0a6}body.dark .spot .sh span{background:#2d2f31}
+#view{display:none}
+#view>h2,#checks,#meta,.note[data-c],#tabs{display:none !important}
+#drop.done{display:none}
+</style></head><body>
+<header>
+ <h1>BIMI Logo Preview</h1>
+ <form id="lk" style="display:flex;gap:8px;align-items:center"><input type="text" id="dom" placeholder="Domain, e.g. example.com" style="width:230px"><button class="btn" id="lkb" type="submit">Preview</button></form>
+ <input id="file" type="file" hidden><input type="text" id="name" hidden>
+ <button class="btn" id="theme" type="button" style="background:#fff;color:#444;border:1px solid #cfd3d8;margin-left:auto">Dark mode</button>
+ <div class="ctl" style="display:none">Certificate:
+  <label><input type="radio" name="cert" value="vmc" checked> VMC</label>
+  <label><input type="radio" name="cert" value="cmc"> CMC</label>
+  <label><input type="radio" name="cert" value="none"> No certificate</label></div>
+</header>
+<div id="drop" style="cursor:default"><b>See your logo in your customers' inboxes</b>Enter your domain above to preview how your logo appears in Gmail, Apple Mail and Yahoo Mail.</div>
+<div id="err" style="display:none;margin:0 28px;background:#fce8e6;color:#c5221f;border-radius:8px;padding:10px 14px"></div>
+<div id="tabs"></div>
+<main id="view"><div id="meta" class="checks" style="display:none;margin-top:14px"></div><h2>SVG checks</h2><div class="checks" id="checks"></div><div id="mock"></div></main>
+<script>
+const items=[];let cur=-1;
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FORBID=['script','style','image','foreignObject','animate','animateMotion','animateTransform','set','filter','mask','a'];
+const sup={vmc:{gmail:1,apple:1,yahoo:1,fastmail:1,zoho:1,comcast:1,onet:1,laposte:1},cmc:{gmail:1,yahoo:1,fastmail:1},none:{yahoo:1,fastmail:1}};
+const chk={vmc:{'gmail/mobile':1,'gmail/desktop':1,'apple/desktop':1,'yahoo/desktop':1},cmc:{},none:{}};
+const NOTES={fastmail:'Listed by the BIMI Group as supporting BIMI. Reported to need enforced DMARC but no certificate (unconfirmed).',zoho:'Listed by the BIMI Group as supporting BIMI. Certificate requirements not confirmed; this tool assumes a VMC is needed.',comcast:'Listed by the BIMI Group as supporting BIMI. Certificate requirements not confirmed; this tool assumes a VMC is needed.',onet:'Listed by the BIMI Group as supporting BIMI. Certificate requirements not confirmed; this tool assumes a VMC is needed.',laposte:'Listed by the BIMI Group as supporting BIMI. One source says VMC only.',outlook:'Microsoft is listed by the BIMI Group as not supporting BIMI, so a letter avatar always appears.',gmail:'Gmail shows the logo with a VMC or CMC (checkmark only with a VMC). Without a certificate it shows a letter avatar.',apple:'Apple Mail needs a VMC. Sources disagree on CMC, so this tool treats it as not shown. Checkmark on macOS only.',yahoo:'Yahoo has been reported to show the logo with enforced DMARC and good reputation, even without a certificate. Checkmark only with a VMC on desktop.'};
+const CLIENTS=[['gmail','Gmail'],['apple','Apple Mail'],['yahoo','Yahoo Mail']];
+const OTHERP=[['fastmail','Fastmail','#0067b9','#e6f1fb'],['zoho','Zoho Mail','#d6322e','#fdeceb'],['comcast','Comcast / Xfinity','#2b2b2b','#efe9f8'],['onet','Onet Poczta','#0072bc','#e6f2fa'],['laposte','La Poste (laposte.net)','#ffd800','#fff8cc','#1a1a1a'],['outlook','Microsoft Outlook','#0f6cbd','#e5f0fa']];
+const OTH=[['Netflix','New this week: your weekend watchlist','#e50914','mailer.netflix.com'],['Amazon','Your order has shipped','#f29900','amazon.com'],['LinkedIn','You appeared in 12 searches','#0a66c2','linkedin.com'],['Valimail','Congratulations for reaching DMARC Enforcement!','#2d3e50','valimail.com']];
+
+async function loadSenderLogos(){
+ const doms=[...new Set(OTH.map(o=>o[3]).filter(Boolean))];let cache={};
+ try{const c=JSON.parse(localStorage.getItem('bimi-sender-logos')||'null');if(c&&Date.now()-c.ts<864e5)cache=c.data||{}}catch(e){}
+ let fresh=false;
+ await Promise.all(doms.map(async d=>{
+  if(cache[d]){SLOGO[d]=toUri(cache[d]);return}
+  try{const r=await fetch('/.netlify/functions/bimi?nocert=1&domain='+d);
+   if(!(r.headers.get('content-type')||'').includes('json'))return;
+   const j=await r.json();if(j.svg){cache[d]=j.svg;SLOGO[d]=toUri(j.svg);fresh=true}}catch(e){}
+ }));
+ if(fresh){try{localStorage.setItem('bimi-sender-logos',JSON.stringify({ts:Date.now(),data:cache}))}catch(e){}}
+ if(Object.keys(SLOGO).length&&cur>=0){const it=items[cur];$('mock').innerHTML=mockups(it.name,it.email||'noreply@example.com');applyCert()}
+}
+function initTheme(){
+ let saved=null;try{saved=localStorage.getItem('bimi-theme')}catch(e){}
+ const dark=saved?saved==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+ setTheme(dark,false);
+}
+function setTheme(d,save){document.body.classList.toggle('dark',d);$('theme').textContent=d?'Light mode':'Dark mode';if(save){try{localStorage.setItem('bimi-theme',d?'dark':'light')}catch(e){}}}
+const GENERIC=/(^|[-_ .])(bimi|svg|tiny|ps|untitled|layer|artboard|logo|image)([-_ .\d]|$)/i;
+const pickName=(title,fallback)=>(title&&!GENERIC.test(title.trim())?title.trim():fallback);
+function toUri(svg){return 'data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(svg)))}
+
+async function validate(svg,uri){
+ const out=[],add=(l,m)=>out.push([l,m]);
+ const size=new Blob([svg]).size;
+ add(size<=32768?'ok':'bad','File size '+(size/1024).toFixed(1)+' KB (limit 32 KB)');
+ const root=(svg.match(/<svg\b[^>]*>/s)||[''])[0];
+ if(!root){add('bad','No <svg> root element found');return out}
+ add(/baseProfile="tiny-ps"/.test(root)?'ok':'bad','baseProfile="tiny-ps" on root');
+ add(/version="1.2"/.test(root)?'ok':'bad','version="1.2" on root');
+ const vb=root.match(/viewBox="([^"]+)"/);
+ if(vb){const n=vb[1].trim().split(/[ ,]+/).map(Number);add(Math.abs(n[2]-n[3])<0.01?'ok':'bad','Square viewBox ('+n[2]+' x '+n[3]+')')}
+ else add('bad','Missing viewBox');
+ add(/<title\b/.test(svg)?'ok':'bad','<title> element present');
+ add(/^\s*<\?xml/.test(svg)?'ok':'warn','XML declaration at top');
+ FORBID.forEach(t=>{if(new RegExp('<'+t+'[\\s>/]').test(svg))add('bad','Forbidden element <'+t+'>')});
+ if(/class="/.test(svg))add('bad','CSS classes used (not allowed)');
+ if(/data-name=/.test(svg))add('bad','Non-standard data-name attribute');
+ if(/href="(?!#)/.test(svg))add('bad','External href reference');
+ try{
+  const img=new Image();img.src=uri;await img.decode();
+  const N=400,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d',{willReadFrequently:true});
+  g.fillStyle='#fff';g.fillRect(0,0,N,N);g.drawImage(img,0,0,N,N);
+  const d=g.getImageData(0,0,N,N).data;let rmax=0,x0=N,x1=0,y0=N,y1=0,any=false;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=(y*N+x)*4;
+   if(d[i]+d[i+1]+d[i+2]<735){any=true;const r=Math.hypot(x-(N-1)/2,y-(N-1)/2);if(r>rmax)rmax=r;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+  if(any){const f=rmax/(N/2);const px=(x,y)=>{const i=(y*N+x)*4;return d[i]+d[i+1]+d[i+2]<735};const fullBleed=px(0,0)&&px(N-1,0)&&px(0,N-1)&&px(N-1,N-1);
+   if(f>=0.99&&fullBleed)add('ok','Circle crop: full-bleed background, so the circle trims the corners (expected; keep key artwork near the center)');
+   else add(f<0.99?'ok':'warn','Circle crop: farthest artwork at '+Math.round(f*100)+'% of radius'+(f<0.99?'':' (may be clipped)'));
+   const off=Math.max(Math.abs((x0+x1)/2-(N-1)/2),Math.abs((y0+y1)/2-(N-1)/2))/(N/100);
+   add(off<1.5?'ok':'warn','Centering: artwork box off-center by '+off.toFixed(1)+'%')}
+ }catch(e){add('warn','Could not render SVG for circle check')}
+ return out;
+}
+
+
+const AV=(c,s)=>`<span class="av" data-c="${c}" data-me="1" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px"></span>`;
+const SLOGO={};
+const OA=(n,s,col,dom)=>`<span class="av" style="position:relative;width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px;background:${col}">${esc(n[0])}${dom&&SLOGO[dom]?`<img class="ext" alt="" src="${SLOGO[dom]}">`:''}</span>`;
+const CK=k=>`<span class="chk" data-k="${k}" style="display:none">&#10003;</span>`;
+const SUBJ='Your statement is ready',SNIP='Hi there, your latest statement is now available to view securely online. Sign in to review your account activity.';
+const statusBar=`<div class="sb"><span>9:41</span><span>&#9679;&#9679;&#9679; 100%</span></div>`;
+function gmailMobile(n,e){
+ const r=(o,i)=>`<div class="gm">${OA(o[0],40,o[2],o[3])}<div class="t"><div class="n"><span class="ell">${esc(o[0])}</span><span>${i+2}h</span></div><div class="sj ell">${esc(o[1])}</div><div class="pv ell">Details inside</div></div></div>`;
+ return `<div class="phone g">${statusBar}<div class="srch">Search in mail</div>${r(OTH[0],0)}
+ <div class="gm me">${AV('gmail',40)}<div class="t"><div class="n"><span class="ell">${esc(n)}</span><span>9:41 AM</span></div><div class="sj ell">${SUBJ}</div><div class="pv ell">${SNIP}</div></div></div>
+ ${r(OTH[1],1)}${r(OTH[2],2)}${r(OTH[3],3)}
+ <div class="gmo"><div class="gmo-t">${SUBJ}</div><div class="oh" style="display:flex;gap:12px;align-items:center">${AV('gmail',40)}<div><div class="gmo-n">${esc(n)}${CK('gmail/mobile')}</div><div class="gmo-s">to me</div></div></div></div></div>`;
+}
+function gmailDesktop(n,e){
+ const r=(o,i)=>`<div class="gr"><span class="box"></span><span class="star">&#9734;</span>${OA(o[0],28,o[2],o[3])}<b class="ell">${esc(o[0])}</b><span class="ell"><b>${esc(o[1])}</b> <span style="color:#5f6368">- Details inside</span></span><span style="text-align:right;font-size:12px"><b>${i+2}h</b></span></div>`;
+ return `<div class="win g"><div class="tb"><i></i><i></i><i></i></div>${r(OTH[0],0)}
+ <div class="gr me"><span class="box"></span><span class="star">&#9734;</span>${AV('gmail',28)}<b class="ell">${esc(n)}</b><span class="ell"><b>${SUBJ}</b> <span style="color:#5f6368">- ${SNIP}</span></span><span style="text-align:right;font-size:12px"><b>9:41 AM</b></span></div>
+ ${r(OTH[1],1)}${r(OTH[2],2)}${r(OTH[3],3)}
+ <div class="ot"><h3>${SUBJ}</h3><div class="oh">${AV('gmail',40)}<div><div class="nm">${esc(n)} ${CK('gmail/desktop')} <small>&lt;${esc(e)}&gt;</small></div><small>to me</small></div></div></div></div>`;
+}
+function appleMobile(n,e){
+ const r=(o,i)=>`<div class="ar"><span class="dot o"></span>${OA(o[0],40,o[2],o[3])}<div class="t"><div class="n"><span class="ell">${esc(o[0])}</span><span>${i+2}h &rsaquo;</span></div><div class="sj ell">${esc(o[1])}</div><div class="pv">Details inside this message.</div></div></div>`;
+ return `<div class="phone a">${statusBar}<div class="ttl">Inbox</div>${r(OTH[0],0)}
+ <div class="ar"><span class="dot"></span>${AV('apple',40)}<div class="t"><div class="n"><span class="ell">${esc(n)}</span><span>9:41 AM &rsaquo;</span></div><div class="sj ell">${SUBJ}</div><div class="pv">${SNIP}</div></div></div>
+ ${r(OTH[1],1)}${r(OTH[2],2)}${r(OTH[3],3)}</div>`;
+}
+function appleDesktop(n,e){
+ const r=(o,i)=>`<div class="mr">${OA(o[0],32,o[2],o[3])}<div class="t"><div class="n"><span class="ell">${esc(o[0])}</span><span class="tm">${i+2}h</span></div><div class="sj ell">${esc(o[1])}</div><div class="pv ell">Details inside</div></div></div>`;
+ return `<div class="win a"><div class="tb"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><div class="mac"><div class="ml">${r(OTH[0],0)}
+ <div class="mr me">${AV('apple',32)}<div class="t"><div class="n"><span class="ell">${esc(n)}</span><span class="tm">9:41 AM</span></div><div class="sj ell">${SUBJ}</div><div class="pv ell">${SNIP}</div></div></div>${r(OTH[1],1)}${r(OTH[2],2)}${r(OTH[3],3)}</div>
+ <div class="mo"><div class="oh">${AV('apple',40)}<div><div class="nm">${esc(n)} ${CK('apple/desktop')}</div><small>${esc(e)}</small><br><small>To: me</small></div></div><h3>${SUBJ}</h3><p class="mop">${SNIP}</p></div></div></div>`;
+}
+function yahooMobile(n,e){
+ const r=(o,i)=>`<div class="yr">${OA(o[0],40,o[2],o[3])}<div class="t"><div class="n"><span class="ell">${esc(o[0])}</span><span>${i+2}h</span></div><div class="sj ell">${esc(o[1])}</div><div class="pv ell">Details inside</div></div></div>`;
+ return `<div class="phone y">${statusBar}<div class="yh"><span>Inbox</span><span>&#9998;</span></div>${r(OTH[0],0)}
+ <div class="yr me">${AV('yahoo',40)}<div class="t"><div class="n"><span class="ell">${esc(n)}</span><span>9:41 AM</span></div><div class="sj ell">${SUBJ}</div><div class="pv ell">${SNIP}</div></div></div>${r(OTH[1],1)}${r(OTH[2],2)}${r(OTH[3],3)}</div>`;
+}
+function yahooDesktop(n,e){
+ const r=(o,i)=>`<div class="yd"><span class="box" style="width:14px;height:14px;border:2px solid #9aa0a6;border-radius:2px;display:block"></span>${OA(o[0],36,o[2],o[3])}<b class="ell">${esc(o[0])}</b><span class="ell"><b>${esc(o[1])}</b> <span style="color:#5b636a">- Details inside</span></span><span style="text-align:right;font-size:12px;color:#5b636a">${i+2}h</span></div>`;
+ return `<div class="win y"><div class="yh"><span>Yahoo Mail</span><span>Inbox</span></div>${r(OTH[0],0)}
+ <div class="yd me"><span style="width:14px;height:14px;border:2px solid #9aa0a6;border-radius:2px;display:block"></span>${AV('yahoo',36)}<b class="ell">${esc(n)}</b><span class="ell"><b>${SUBJ}</b> <span style="color:#5b636a">- ${SNIP}</span></span><span style="text-align:right;font-size:12px;color:#5b636a">9:41 AM</span></div>${r(OTH[1],1)}${r(OTH[2],2)}${r(OTH[3],3)}
+ <div class="yo"><h3>${SUBJ}</h3><div class="oh">${AV('yahoo',40)}<div><div class="nm">${esc(n)} ${CK('yahoo/desktop')} <small>&lt;${esc(e)}&gt;</small></div><small>To: me</small></div></div></div></div>`;
+}
+
+const SP='<span style="--ac:'
+function xStyle(p){return `--ac:${p[2]};--bg:${p[3]};--fg:${p[4]||'#fff'}`}
+function xDesktop(p,n,e){
+ const k=p[0],r=(o,i)=>`<div class="xr">${OA(o[0],36,o[2],o[3])}<div class="t"><div class="n"><span class="ell">${esc(o[0])}</span><span>${i+2}h</span></div><div class="sj ell">${esc(o[1])}</div></div></div>`;
+ return `<div class="win x" style="${xStyle(p)}"><div class="xh"><span>${esc(p[1])}</span><span>Inbox</span></div><div class="xd"><div class="xn">Inbox<br>Starred<br>Sent<br>Drafts<br>Trash</div><div>${r(OTH[0],0)}
+ <div class="xr me">${AV(k,36)}<div class="t"><div class="n"><span class="ell">${esc(n)}</span><span>9:41 AM</span></div><div class="sj ell">${SUBJ}</div><div class="pv ell">${SNIP}</div></div></div>${r(OTH[1],1)}${r(OTH[2],2)}${r(OTH[3],3)}</div></div>
+ <div class="xo"><h3>${SUBJ}</h3><div class="oh">${AV(k,40)}<div><div class="nm">${esc(n)} <small>&lt;${esc(e)}&gt;</small></div><small>to me</small></div></div></div></div>`;
+}
+function xMobile(p,n,e){
+ const k=p[0],r=(o,i)=>`<div class="xr">${OA(o[0],40,o[2],o[3])}<div class="t"><div class="n"><span class="ell">${esc(o[0])}</span><span>${i+2}h</span></div><div class="sj ell">${esc(o[1])}</div><div class="pv ell">Details inside</div></div></div>`;
+ return `<div class="phone x" style="${xStyle(p)}">${statusBar}<div class="xh"><span>${esc(p[1])}</span><span>&#9998;</span></div>${r(OTH[0],0)}
+ <div class="xr me">${AV(k,40)}<div class="t"><div class="n"><span class="ell">${esc(n)}</span><span>9:41 AM</span></div><div class="sj ell">${SUBJ}</div><div class="pv ell">${SNIP}</div></div></div>${r(OTH[1],1)}${r(OTH[2],2)}${r(OTH[3],3)}</div>`;
+}
+const SUPPORT_HTML=`<details class="sp"><summary>Provider support (BIMI Group infographic)</summary><p><b>Supports BIMI:</b> Apple, Google, Yahoo, Fastmail, Comcast, Zoho Mail, La Poste, Onet Poczta, Zone, Zoner, KDDI (au), NTT docomo, Cloudmark (a Proofpoint company, filtering software).<br><b>Considering BIMI:</b> BT, mail.com, Nifty, Qualitia, Seznam, Yahoo Japan, and one other provider.<br><b>Does not support BIMI:</b> Microsoft.<br><span style="color:#5f6368">Source: bimigroup.org/bimi-infographic (page shows "Last updated: May 2025"). Providers that have not published timelines are not shown.</span></p></details>`;
+function mockups(name,email){
+ const F={gmail:[gmailMobile,gmailDesktop],apple:[appleMobile,appleDesktop],yahoo:[yahooMobile,yahooDesktop]};
+ const sec=(c,label,m,d)=>`<h2>${label}</h2><div class="note" data-c="${c}"></div><div class="grid"><div><div class="cap">${label} mobile</div>${m}</div><div><div class="cap">${label} desktop</div>${d}</div></div>`;
+ const spotRow=(o,i)=>`<div class="sr fade">${OA(o[0],72,o[2],o[3])}<div class="t"><div class="n ell">${esc(o[0])}</div><div class="sj"><b>${esc(o[1])}</b> <span>- Details inside</span></div></div></div>`;
+ const vm=SLOGO['valimail.com'];
+ const SPOT=`<h2>Spotlight preview</h2><div class="note">See how your logo appears once BIMI is in place.</div><div class="spot"><div class="zw"><div class="ztag" style="display:none"><i class="a1">Without BIMI</i><i class="a2">With BIMI</i></div><div class="zin"><div class="sh"><b>Inbox</b><span>Search mail</span></div>
+ ${spotRow(OTH[1],0)}
+ <div class="sr me"><span class="av spav" style="width:72px;height:72px;font-size:30px"></span><div class="t"><div class="n ell">${esc(name)}</div><div class="sj"><b>${SUBJ}</b> <span>- ${SNIP}</span></div></div></div>
+ ${spotRow(OTH[2],1)}${spotRow(OTH[3],2)}</div></div>
+ <div class="sf"><span class="lg">${vm?`<img src="${vm}" alt="">`:''}<span>Valimail</span></span><span>Logo preview from Valimail</span></div></div>`;
+ return SPOT+CLIENTS.map(([c,label])=>sec(c,label,F[c][0](name,email),F[c][1](name,email))).join('');
+}
+function applyCert(){
+ if(cur<0)return;const it=items[cur],cert=document.querySelector('input[name=cert]:checked').value;
+ document.querySelectorAll('.av[data-me="1"]').forEach(e=>{const ok=sup[cert][e.dataset.c];
+  e.innerHTML=ok?`<img src="${it.uri}" alt="">`:esc(it.name.trim().charAt(0).toUpperCase());
+  e.style.background=ok?'#fff':'#e37400';e.style.border=ok?'1px solid #e0e0e0':'none'});
+ document.querySelectorAll('.spav').forEach(e=>{
+  const ok=sup[cert].gmail,L=esc(it.name.trim().charAt(0).toUpperCase());let hue=0;for(const ch of it.name)hue=(hue*31+ch.charCodeAt(0))%360;
+  e.style.background='none';e.classList.toggle('anim',!!ok);
+  e.innerHTML=`<span class="l" style="background:hsl(${hue},28%,62%)">${L}</span>`+(ok?`<img class="b" alt="" src="${it.uri}">`:'');
+  const zt=document.querySelector('.ztag');if(zt)zt.style.display=ok?'block':'none';const zi=document.querySelector('.zin');if(zi)zi.style.animationPlayState=ok?'running':'paused';if(zi&&!ok)zi.style.transform='none';
+ });
+ document.querySelectorAll('.chk[data-k]').forEach(e=>e.style.display=chk[cert][e.dataset.k]?'inline-flex':'none');
+ document.querySelectorAll('.note[data-c]').forEach(e=>{const c=e.dataset.c;e.textContent=(sup[cert][c]?'Logo shown. ':'Not shown here: letter avatar appears. ')+NOTES[c]});
+}
+function show(i){
+ cur=i;const it=items[i];$('view').style.display='block';
+ $('checks').innerHTML=it.checks.map(([l,m])=>`<div class="${l}">${esc(m)}</div>`).join('');
+ $('mock').innerHTML=mockups(it.name,it.email||'noreply@example.com');
+ $('name').value=it.custom||'';
+ const m=$('meta');m.style.display=it.meta?'grid':'none';m.innerHTML=it.meta||'';applyCert();tabs();
+}
+function tabs(){
+ $('tabs').innerHTML=items.map((it,i)=>`<div class="tab${i===cur?' on':''}" onclick="show(${i})"><img src="${it.uri}"><span>${esc(it.file)}</span><span class="x" onclick="event.stopPropagation();del(${i})">&#10005;</span></div>`).join('');
+}
+function del(i){items.splice(i,1);if(!items.length){cur=-1;$('view').style.display='none';tabs();return}show(Math.min(i,items.length-1))}
+async function addFiles(files){
+ for(const f of files){
+  if(!/\.svg$/i.test(f.name)&&f.type!=='image/svg+xml'){alert(f.name+' is not an SVG file');continue}
+  const svg=await f.text();
+  if(!/<svg\b/i.test(svg)){alert(f.name+' does not look like an SVG');continue}
+  const uri=toUri(svg),t=svg.match(/<title[^>]*>([^<]+)<\/title>/);
+  items.push({file:f.name,svg,uri,autoName:'',name:pickName(t&&t[1],f.name.replace(/\.svg$/i,'')),checks:await validate(svg,uri)});
+ }
+ if(items.length){items.forEach(i=>{if(!i.autoName)i.autoName=i.name});show(items.length-1)}
+}
+const ERR=m=>{const e=$('err');e.style.display=m?'block':'none';e.textContent=m||''};
+$('lk').onsubmit=async ev=>{ev.preventDefault();ERR('');
+ const d=$('dom').value.trim();if(!d){ERR('Enter a domain');return}
+ const b=$('lkb');b.disabled=true;b.textContent='Loading...';
+ try{
+  let r;try{r=await fetch('/.netlify/functions/bimi?domain='+encodeURIComponent(d))}catch(e){throw new Error('Preview is not available right now. Please try again later.')}
+  const ct=r.headers.get('content-type')||'';if(!ct.includes('json'))throw new Error('Preview is not available right now. Please try again later.');
+  const j=await r.json();
+  const lines=[];if(j.record)lines.push(['ok','BIMI record found at '+j.foundAt+': '+j.record]);
+  if(j.authorityUrl)lines.push(['ok','Certificate (a=) published: '+j.authorityUrl]);else if(j.record)lines.push(['warn','No certificate URL (a=) in the record: Gmail/Apple/Yahoo need a VMC or CMC to show the logo']);
+  if(j.dmarc)lines.push([j.dmarcEnforced?'ok':'bad','DMARC '+j.dmarc+(j.dmarcEnforced?'':'  (BIMI needs p=quarantine or p=reject)')]);else lines.push(['bad','No DMARC record found (required for BIMI)']);
+  const fd=s=>new Date(s).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
+  const sv=(c,k)=>((c.subject.find(x=>x[0]===k)||[])[1]);
+  if(j.cert){const c=j.cert,L=lines.push.bind(lines);
+   L(['hd','Certificate details']);
+   L([c.type==='Unknown'?'warn':'ok','Type: '+c.type+(c.markType?' ('+c.markType+')':'')]);
+   L([c.expired?'bad':(c.notYetValid?'bad':(c.daysLeft<30?'warn':'ok')),'Valid '+fd(c.notBefore)+' to '+fd(c.notAfter)+(c.expired?'  (EXPIRED)':c.notYetValid?'  (not valid yet)':'  ('+c.daysLeft+' days left)')]);
+   L(['info','Issuer: '+(c.issuer.find(x=>x[0]==='Common name')||c.issuer[0]||['',''])[1]+((c.issuer.find(x=>x[0]==='Organization')||[])[1]?' ('+c.issuer.find(x=>x[0]==='Organization')[1]+')':'')]);
+   if(sv(c,'Organization'))L(['info','Organization: '+sv(c,'Organization')+[sv(c,'Locality'),sv(c,'State/Province'),sv(c,'Country')].filter(Boolean).map((x,i)=>i?', '+x:' - '+x).join('')]);
+   if(sv(c,'Trademark registration'))L(['info','Trademark registration: '+sv(c,'Trademark registration')+(sv(c,'Trademark country/region')?' ('+sv(c,'Trademark country/region')+')':'')]);
+   L([c.domainCovered?'ok':'bad','Domain covered by certificate: '+c.sans.join(', ')]);
+   L([c.hasLogotype?'ok':'bad','LogoType (BIMI) extension '+(c.hasLogotype?'present':'missing')]);
+   L([c.hasCT?'ok':'warn','Certificate Transparency (SCT) '+(c.hasCT?'present':'not found')]);
+   L([c.logoMatchesPublished===null?'warn':(c.logoMatchesPublished?'ok':'bad'),c.embeddedLogo?('Logo embedded in certificate '+(c.logoMatchesPublished?'matches':'does NOT match')+' the published SVG'):'No logo embedded in certificate']);
+   L([c.chainSignaturesValid===false?'bad':'ok','Certificate chain in file: '+c.chainLength+' cert(s)'+(c.chainSignaturesValid===null?'':c.chainSignaturesValid?', signatures valid':', signature check FAILED')]);
+   L(['info','Serial: '+c.serial]);L(['info','SHA-256 fingerprint: '+c.fingerprint256]);
+  }else if(j.certError)lines.push(['warn','Could not read certificate (a=): '+j.certError]);
+  if(!j.svg){ERR("We couldn't find a BIMI logo for "+d+". Please check the domain and try again.");return}
+  const svg=j.svg,uri=toUri(svg),t=svg.match(/<title[^>]*>([^<]+)<\/title>/);
+  const org=j.cert&&((j.cert.subject.find(x=>x[0]==='Organization')||[])[1]);
+  items.push({file:j.domain,svg,uri,autoName:'',name:pickName(t&&t[1],org||j.domain),email:'noreply@'+j.domain,
+   meta:lines.map(([l,m])=>`<div class="${l==='hd'?'hd':l}">${esc(m)}</div>`).join(''),checks:await validate(svg,uri)});
+  items[items.length-1].autoName=items[items.length-1].name;{const t=(j.cert&&j.cert.type)||'';const v=/CMC/.test(t)?'cmc':'vmc';const r=document.querySelector('input[name=cert][value='+v+']');if(r)r.checked=true}
+  show(items.length-1);$('drop').classList.add('done');
+ }catch(e){ERR(e.message)}finally{b.disabled=false;b.textContent='Preview'}
+};
+$('theme').onclick=()=>setTheme(!document.body.classList.contains('dark'),true);
+initTheme();
+loadSenderLogos();
+{const q=new URLSearchParams(location.search).get('domain');if(q&&/^[a-z0-9.-]+$/i.test(q)){$('dom').value=q;setTimeout(()=>$('lk').dispatchEvent(new Event('submit',{cancelable:true})),0)}}
+$('file').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+$('name').oninput=e=>{if(cur<0)return;const it=items[cur];it.custom=e.target.value;
+ it.name=e.target.value.trim()||it.autoName;
+ $('mock').innerHTML=mockups(it.name,it.email||'noreply@example.com');applyCert()};
+document.querySelectorAll('input[name=cert]').forEach(i=>i.onchange=applyCert);
+const dz=$('drop');
+['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));
+document.addEventListener('drop',e=>e.preventDefault());
+</script></body></html>
