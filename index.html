@@ -108,6 +108,16 @@ body.dark .y .yr.me{background:#241a3a}body.dark .y .yd{border-color:#2a2f33;col
 /* generic providers dark */
 body.dark .x{background:#1b1c1f;color:#e8eaed}body.dark .x .xr{border-color:#2e3033}body.dark .x .xr.me{background:#26303d}
 body.dark .x .xr .pv,body.dark .x .xr .n span:last-child,body.dark .x .xo small{color:#9aa0a6}body.dark .x .xn{background:#222426;border-color:#2e3033;color:#b8bcc2}body.dark .x .xo{border-color:#2e3033}
+/* spotlight preview */
+.spot{max-width:760px;border-radius:14px;overflow:hidden;border:1px solid #dde0e4;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.08);font-family:Inter,Roboto,-apple-system,Segoe UI,Arial,sans-serif}
+.spot .sr{display:flex;gap:18px;align-items:center;padding:18px 24px;border-bottom:1px solid #eef0f2;border-left:5px solid transparent}
+.spot .sr .t{flex:1;min-width:0}.spot .sr .n{font-size:20px;font-weight:700;color:#202124}.spot .sr .sj{font-size:17px;color:#202124;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spot .sr .sj b{font-weight:700}.spot .sr .sj span{color:#5f6368}
+.spot .sr.me{background:#f5f7fd;border-left-color:#0b84ff}.spot .sr.fade{opacity:.42}
+.spot .sf{background:#1d0a4a;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;font-size:14px;font-weight:600;border-top:3px solid #0b84ff}
+.spot .sf .lg{display:flex;gap:10px;align-items:center}.spot .sf img{width:26px;height:26px;border-radius:50%;background:#fff;display:block}
+body.dark .spot{background:#131314;border-color:#2e3033}body.dark .spot .sr{border-color:#2e3033}body.dark .spot .sr .n,body.dark .spot .sr .sj{color:#e3e3e3}
+body.dark .spot .sr .sj span{color:#9aa0a6}body.dark .spot .sr.me{background:#1e2f45}
 #view{display:none}
 </style></head><body>
 <header>
@@ -256,7 +266,14 @@ const SUPPORT_HTML=`<details class="sp"><summary>Provider support (BIMI Group in
 function mockups(name,email){
  const F={gmail:[gmailMobile,gmailDesktop],apple:[appleMobile,appleDesktop],yahoo:[yahooMobile,yahooDesktop]};
  const sec=(c,label,m,d)=>`<h2>${label}</h2><div class="note" data-c="${c}"></div><div class="grid"><div><div class="cap">${label} mobile</div>${m}</div><div><div class="cap">${label} desktop</div>${d}</div></div>`;
- return SUPPORT_HTML+CLIENTS.map(([c,label])=>sec(c,label,F[c][0](name,email),F[c][1](name,email))).join('')+
+ const spotRow=(o,i)=>`<div class="sr fade">${OA(o[0],72,o[2],o[3])}<div class="t"><div class="n ell">${esc(o[0])}</div><div class="sj"><b>${esc(o[1])}</b> <span>- Details inside</span></div></div></div>`;
+ const vm=SLOGO['valimail.com'];
+ const SPOT=`<h2>Spotlight preview</h2><div class="note">Your logo highlighted in a busy inbox. Follows the certificate switch above.</div><div class="spot">
+ ${spotRow(OTH[1],0)}
+ <div class="sr me">${AV('gmail',72)}<div class="t"><div class="n ell">${esc(name)}</div><div class="sj"><b>${SUBJ}</b> <span>- ${SNIP}</span></div></div></div>
+ ${spotRow(OTH[2],1)}${spotRow(OTH[3],2)}
+ <div class="sf"><span class="lg">${vm?`<img src="${vm}" alt="">`:''}<span>Valimail</span></span><span>Logo preview from Valimail</span></div></div>`;
+ return SUPPORT_HTML+SPOT+CLIENTS.map(([c,label])=>sec(c,label,F[c][0](name,email),F[c][1](name,email))).join('')+
   '<h2 style="margin-top:40px;border-top:1px solid #ccd0d5;padding-top:24px">Other mailbox providers</h2><div class="note">Simplified layouts. Brand colors only, not exact interfaces.</div>'+
   OTHERP.map(p=>sec(p[0],p[1],xMobile(p,name,email),xDesktop(p,name,email))).join('');
 }
