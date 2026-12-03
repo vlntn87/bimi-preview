@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>BIMI Preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px -apple-system,Segoe UI,Roboto,sans-serif;background:#eef0f3;color:#202124}
+header{background:#fff;padding:16px 28px;border-bottom:1px solid #dde0e4;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;margin-right:6px}
+.btn{background:#1a73e8;color:#fff;border:0;border-radius:6px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:#1558b0}input[type=text]{font:inherit;padding:8px;border:1px solid #cfd3d8;border-radius:6px;width:190px}
+.ctl label{margin-right:12px;cursor:pointer}
+#drop{margin:24px 28px;border:2px dashed #aab1ba;border-radius:12px;background:#fff;padding:46px;text-align:center;color:#5f6368}
+#drop.over{border-color:#1a73e8;background:#e8f0fe}#drop b{display:block;font-size:17px;color:#202124;margin-bottom:6px}
+#tabs{padding:14px 28px 0;display:flex;gap:8px;flex-wrap:wrap}
+.tab{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #dde0e4;border-radius:20px;padding:4px 12px 4px 4px;cursor:pointer;font-size:13px}
+.tab.on{border-color:#1a73e8;background:#e8f0fe}.tab img{width:26px;height:26px;border-radius:50%;border:1px solid #ddd;background:#fff}
+.tab .x{color:#80868b;margin-left:4px}main{padding:8px 28px 30px;max-width:1500px;margin:auto}
+h2{margin:26px 0 8px;font-size:16px}
+.checks{background:#fff;border-radius:10px;padding:14px 18px;display:grid;gap:4px;border:1px solid #dde0e4}
+.checks div:before{display:inline-block;width:18px;font-weight:700}.ok:before{content:"\2713";color:#188038}
+.bad:before{content:"\2717";color:#d93025}.warn:before{content:"!";color:#e37400}
+.grid{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.panel{background:#fff;border-radius:12px;border:1px solid #dde0e4;overflow:hidden}
+.panel.m{width:340px}.panel.d{width:640px}.ph{padding:8px 14px;font-size:11px;color:#5f6368;text-transform:uppercase;letter-spacing:.06em;background:#f8f9fa;border-bottom:1px solid #e8eaed}
+.row{display:flex;gap:12px;padding:11px 14px;border-bottom:1px solid #f1f3f4;align-items:flex-start}
+.row.me{background:#e8f0fe}.apple .row.me{background:#e9f2ff}.yahoo .row.me{background:#f1ebff}
+.row .t{flex:1;min-width:0}.row .s{font-weight:600;display:flex;gap:5px;align-items:center}
+.row .sub,.row .p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .p{color:#5f6368}.row .tm{font-size:12px;color:#5f6368}
+.av{width:40px;height:40px;border-radius:50%;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:16px;background:#9aa0a6}
+.av img{width:100%;height:100%;display:block;background:#fff}.av.big{width:48px;height:48px}
+.chk{width:15px;height:15px;border-radius:50%;background:#1a73e8;color:#fff;font-size:10px;align-items:center;justify-content:center}
+.yahoo .chk{background:#6001d2}.apple .chk{background:#0a84ff}
+.open{padding:16px 18px}.open h3{margin:0 0 12px;font-size:19px;font-weight:500}.hd{display:flex;gap:12px;align-items:center}
+.note{font-size:12px;color:#5f6368;margin:0 0 6px;min-height:14px}.yahoo .row .s{font-weight:700}
+#view{display:none}
+</style></head><body>
+<header>
+ <h1>BIMI Preview</h1>
+ <form id="lk" style="display:flex;gap:8px;align-items:center"><input type="text" id="dom" placeholder="Domain, e.g. example.com" style="width:230px"><button class="btn" id="lkb" type="submit">Look up</button></form>
+ <span style="color:#80868b">or</span>
+ <button class="btn" type="button" style="background:#fff;color:#1a73e8;border:1px solid #1a73e8" onclick="document.getElementById('file').click()">Upload SVG</button>
+ <input id="file" type="file" accept=".svg,image/svg+xml" multiple hidden>
+ <input type="text" id="name" placeholder="Brand name (optional)">
+ <div class="ctl">Certificate:
+  <label><input type="radio" name="cert" value="vmc" checked> VMC</label>
+  <label><input type="radio" name="cert" value="cmc"> CMC</label>
+  <label><input type="radio" name="cert" value="none"> None</label></div>
+</header>
+<div id="drop"><b>Look up a domain above, or drop an SVG here</b>Add several logos and switch between them. Uploaded SVGs stay in your browser. Domain lookups ask this site's server to fetch the published BIMI record and logo.</div>
+<div id="err" style="display:none;margin:0 28px;background:#fce8e6;color:#c5221f;border-radius:8px;padding:10px 14px"></div>
+<div id="tabs"></div>
+<main id="view"><div id="meta" class="checks" style="display:none;margin-top:14px"></div><h2>SVG checks</h2><div class="checks" id="checks"></div><div id="mock"></div></main>
+<script>
+const items=[];let cur=-1;
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FORBID=['script','style','image','foreignObject','animate','animateMotion','animateTransform','set','filter','mask','a'];
+const sup={vmc:{gmail:1,apple:1,yahoo:1},cmc:{gmail:1},none:{}};
+const chk={vmc:{'gmail/mobile':1,'gmail/desktop':1,'apple/desktop':1,'yahoo/desktop':1},cmc:{},none:{}};
+const CLIENTS=[['gmail','Gmail'],['apple','Apple Mail'],['yahoo','Yahoo Mail']];
+const OTH=[['Google Calendar','Invitation: Weekly sync','#4285f4'],['Amazon','Your order has shipped','#f29900'],['LinkedIn','You appeared in 12 searches','#0a66c2']];
+
+function toUri(svg){return 'data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(svg)))}
+
+async function validate(svg,uri){
+ const out=[],add=(l,m)=>out.push([l,m]);
+ const size=new Blob([svg]).size;
+ add(size<=32768?'ok':'bad','File size '+(size/1024).toFixed(1)+' KB (limit 32 KB)');
+ const root=(svg.match(/<svg\b[^>]*>/s)||[''])[0];
+ if(!root){add('bad','No <svg> root element found');return out}
+ add(/baseProfile="tiny-ps"/.test(root)?'ok':'bad','baseProfile="tiny-ps" on root');
+ add(/version="1.2"/.test(root)?'ok':'bad','version="1.2" on root');
+ const vb=root.match(/viewBox="([^"]+)"/);
+ if(vb){const n=vb[1].trim().split(/[ ,]+/).map(Number);add(Math.abs(n[2]-n[3])<0.01?'ok':'bad','Square viewBox ('+n[2]+' x '+n[3]+')')}
+ else add('bad','Missing viewBox');
+ add(/<title\b/.test(svg)?'ok':'bad','<title> element present');
+ add(/^\s*<\?xml/.test(svg)?'ok':'warn','XML declaration at top');
+ FORBID.forEach(t=>{if(new RegExp('<'+t+'[\\s>/]').test(svg))add('bad','Forbidden element <'+t+'>')});
+ if(/class="/.test(svg))add('bad','CSS classes used (not allowed)');
+ if(/data-name=/.test(svg))add('bad','Non-standard data-name attribute');
+ if(/href="(?!#)/.test(svg))add('bad','External href reference');
+ try{
+  const img=new Image();img.src=uri;await img.decode();
+  const N=400,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d',{willReadFrequently:true});
+  g.fillStyle='#fff';g.fillRect(0,0,N,N);g.drawImage(img,0,0,N,N);
+  const d=g.getImageData(0,0,N,N).data;let rmax=0,x0=N,x1=0,y0=N,y1=0,any=false;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=(y*N+x)*4;
+   if(d[i]+d[i+1]+d[i+2]<735){any=true;const r=Math.hypot(x-(N-1)/2,y-(N-1)/2);if(r>rmax)rmax=r;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+  if(any){const f=rmax/(N/2);add(f<0.99?'ok':'warn','Circle crop: farthest artwork at '+Math.round(f*100)+'% of radius'+(f<0.99?'':' (may be clipped)'));
+   const off=Math.max(Math.abs((x0+x1)/2-(N-1)/2),Math.abs((y0+y1)/2-(N-1)/2))/(N/100);
+   add(off<1.5?'ok':'warn','Centering: artwork box off-center by '+off.toFixed(1)+'%')}
+ }catch(e){add('warn','Could not render SVG for circle check')}
+ return out;
+}
+
+function row(c,p,name,sub,snip,me,i,col){
+ const av=me?`<span class="av" data-c="${c}" data-me="1"></span>`:`<span class="av" style="background:${col}">${esc(name[0])}</span>`;
+ const ck=me?`<span class="chk" data-k="${c}/${p}" style="display:none">&#10003;</span>`:'';
+ return `<div class="row${me?' me':''}">${av}<div class="t"><div class="s">${esc(name)}${ck}</div><div class="sub">${esc(sub)}</div><div class="p">${esc(snip)}</div></div><div class="tm">${me?'9:41 AM':(i+2)+'h'}</div></div>`;
+}
+function mockups(name,email){
+ const subj='Your statement is ready',snip='Hi there, your latest statement is now available to view securely online.';
+ return CLIENTS.map(([c,label])=>{
+  const list=p=>row(c,p,OTH[0][0],OTH[0][1],'',false,0,OTH[0][2])+row(c,p,name,subj,snip,true)+OTH.slice(1).map((o,i)=>row(c,p,o[0],o[1],'',false,i+1,o[2])).join('');
+  return `<h2>${label}</h2><div class="note" data-c="${c}"></div><div class="grid ${c}">
+  <div class="panel m"><div class="ph">${label} mobile</div>${list('mobile')}</div>
+  <div class="panel d"><div class="ph">${label} desktop</div>${list('desktop')}
+   <div class="open"><h3>${esc(subj)}</h3><div class="hd"><span class="av big" data-c="${c}" data-me="1"></span><div><b>${esc(name)}</b> <span class="chk" data-k="${c}/desktop" style="display:none">&#10003;</span> &lt;${esc(email)}&gt;<br><span class="note" style="margin:0">to me</span></div></div></div></div></div>`}).join('');
+}
+function applyCert(){
+ if(cur<0)return;const it=items[cur],cert=document.querySelector('input[name=cert]:checked').value;
+ document.querySelectorAll('.av[data-me="1"]').forEach(e=>{const ok=sup[cert][e.dataset.c];
+  e.innerHTML=ok?`<img src="${it.uri}" alt="">`:esc(it.name.trim().charAt(0).toUpperCase());
+  e.style.background=ok?'#fff':'#e37400';e.style.border=ok?'1px solid #e0e0e0':'none'});
+ document.querySelectorAll('.chk[data-k]').forEach(e=>e.style.display=chk[cert][e.dataset.k]?'inline-flex':'none');
+ document.querySelectorAll('.note[data-c]').forEach(e=>e.textContent=sup[cert][e.dataset.c]?'':(cert==='none'?'No certificate: receivers show a letter avatar.':'CMC logos are not shown by this client; a letter avatar appears instead.'));
+}
+function show(i){
+ cur=i;const it=items[i];$('view').style.display='block';
+ $('checks').innerHTML=it.checks.map(([l,m])=>`<div class="${l}">${esc(m)}</div>`).join('');
+ $('mock').innerHTML=mockups(it.name,it.email||'noreply@example.com');
+ $('name').value=it.custom||'';
+ const m=$('meta');m.style.display=it.meta?'grid':'none';m.innerHTML=it.meta||'';applyCert();tabs();
+}
+function tabs(){
+ $('tabs').innerHTML=items.map((it,i)=>`<div class="tab${i===cur?' on':''}" onclick="show(${i})"><img src="${it.uri}"><span>${esc(it.file)}</span><span class="x" onclick="event.stopPropagation();del(${i})">&#10005;</span></div>`).join('');
+}
+function del(i){items.splice(i,1);if(!items.length){cur=-1;$('view').style.display='none';tabs();return}show(Math.min(i,items.length-1))}
+async function addFiles(files){
+ for(const f of files){
+  if(!/\.svg$/i.test(f.name)&&f.type!=='image/svg+xml'){alert(f.name+' is not an SVG file');continue}
+  const svg=await f.text();
+  if(!/<svg\b/i.test(svg)){alert(f.name+' does not look like an SVG');continue}
+  const uri=toUri(svg),t=svg.match(/<title[^>]*>([^<]+)<\/title>/);
+  items.push({file:f.name,svg,uri,name:(t?t[1].trim():f.name.replace(/\.svg$/i,'')),checks:await validate(svg,uri)});
+ }
+ if(items.length)show(items.length-1);
+}
+const ERR=m=>{const e=$('err');e.style.display=m?'block':'none';e.textContent=m||''};
+$('lk').onsubmit=async ev=>{ev.preventDefault();ERR('');
+ const d=$('dom').value.trim();if(!d){ERR('Enter a domain');return}
+ const b=$('lkb');b.disabled=true;b.textContent='Looking up...';
+ try{
+  let r;try{r=await fetch('/.netlify/functions/bimi?domain='+encodeURIComponent(d))}catch(e){throw new Error('Domain lookup needs the hosted site. You can still upload SVG files.')}
+  const ct=r.headers.get('content-type')||'';if(!ct.includes('json'))throw new Error('Domain lookup is not available here (it only works on the hosted site). You can still upload SVG files.');
+  const j=await r.json();
+  const lines=[];if(j.record)lines.push(['ok','BIMI record found at '+j.foundAt+': '+j.record]);
+  if(j.authorityUrl)lines.push(['ok','Certificate (a=) published: '+j.authorityUrl]);else if(j.record)lines.push(['warn','No certificate URL (a=) in the record: Gmail/Apple/Yahoo need a VMC or CMC to show the logo']);
+  if(j.dmarc)lines.push([j.dmarcEnforced?'ok':'bad','DMARC '+j.dmarc+(j.dmarcEnforced?'':'  (BIMI needs p=quarantine or p=reject)')]);else lines.push(['bad','No DMARC record found (required for BIMI)']);
+  if(!j.svg){ERR((j.error||'Lookup failed')+(j.dmarc===undefined?'':'  DMARC: '+(j.dmarc?j.dmarcPolicy:'none found')));return}
+  const svg=j.svg,uri=toUri(svg),t=svg.match(/<title[^>]*>([^<]+)<\/title>/);
+  items.push({file:j.domain,svg,uri,name:t?t[1].trim():j.domain,email:'noreply@'+j.domain,
+   meta:lines.map(([l,m])=>`<div class="${l}">${esc(m)}</div>`).join(''),checks:await validate(svg,uri)});
+  show(items.length-1);
+ }catch(e){ERR(e.message)}finally{b.disabled=false;b.textContent='Look up'}
+};
+$('file').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+$('name').oninput=e=>{if(cur<0)return;const it=items[cur];it.custom=e.target.value;
+ it.name=e.target.value.trim()||(it.svg.match(/<title[^>]*>([^<]+)<\/title>/)||[0,it.file.replace(/\.svg$/i,'')])[1].trim();
+ $('mock').innerHTML=mockups(it.name,it.email||'noreply@example.com');applyCert()};
+document.querySelectorAll('input[name=cert]').forEach(i=>i.onchange=applyCert);
+const dz=$('drop');dz.onclick=()=>$('file').click();
+['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));
+document.addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));
+</script></body></html>
